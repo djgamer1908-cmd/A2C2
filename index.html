@@ -33,6 +33,46 @@ body{background:#DDD0C8;color:#323232}
 .compass-needle:before{border-bottom-color:#806451}
 .compass-needle:after{border-top-color:#d6c9c1}
 @media(prefers-reduced-motion:reduce){.screen{animation:none}.btn{transition:none}}
+
+/* Motion polish: subtle, purposeful movement throughout the experience */
+@keyframes brandPulse{0%,100%{box-shadow:0 0 0 0 #c6a98b00;transform:translateY(0)}50%{box-shadow:0 0 0 7px #c6a98b18;transform:translateY(-2px)}}
+@keyframes orbitDrift{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes dotGlow{0%,100%{box-shadow:0 0 10px var(--gold);scale:1}50%{box-shadow:0 0 24px var(--gold);scale:1.22}}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes softShine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes optionPop{0%{transform:scale(.97)}65%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes detailSwap{from{opacity:.25;transform:translateY(12px) scale(.99);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes wheelBreathe{0%,100%{box-shadow:0 12px 28px #101b2d24}50%{box-shadow:0 16px 38px #80645135}}
+.brand-mark{animation:brandPulse 4.5s ease-in-out infinite}
+.orbit{animation:orbitDrift 34s linear infinite}
+.orbit-dot{animation:dotGlow 3s ease-in-out infinite}
+.school-card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
+.school-card:hover{transform:translateY(-6px);box-shadow:0 28px 65px #32323225}
+.btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,background .25s ease}
+.btn:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 12px 25px #32323220}
+.btn:active{transform:translateY(0) scale(.98)}
+.primary{background-image:linear-gradient(110deg,transparent 20%,#ffffff20 45%,transparent 70%);background-size:220% 100%;background-position:200% 0}
+.primary:hover{background-position:-200% 0;transition:background-position .8s ease,transform .25s ease,box-shadow .25s ease}
+.form-card,.question-card,.wheel-panel,.detail-panel{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.form-card:hover,.wheel-panel:hover,.detail-panel:hover{box-shadow:0 24px 60px #32323220}
+.question-card:hover{transform:translateY(-5px);border-color:#b99e8c;box-shadow:0 16px 32px #32323212}
+.class-option span,.check-option span{transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.class-option span:hover,.check-option span:hover{transform:translateX(3px);border-color:#b99e8c}
+.class-option input:checked+span,.check-option input:checked+span{animation:optionPop .28s ease}
+.wheel{animation:wheelBreathe 5s ease-in-out infinite}
+.wheel-center{transition:transform .35s ease,box-shadow .35s ease}
+.wheel-panel:hover .wheel-center{transform:scale(1.08);box-shadow:0 0 0 7px #c6a98b22,0 5px 16px #101b2d40}
+.career-heading h2{transition:color .25s ease}
+.detail-panel .career-heading,.detail-panel>.career-desc,.detail-panel>.detail-section,.detail-panel>.disclaimer{animation:detailSwap .48s ease both}
+.detail-panel>.career-desc{animation-delay:.04s}
+.detail-panel>.detail-section:nth-of-type(2){animation-delay:.08s}
+.detail-panel>.detail-section:nth-of-type(3){animation-delay:.13s}
+.detail-panel>.detail-section:nth-of-type(4){animation-delay:.18s}
+.match-pill{transition:transform .3s ease,background .3s ease}
+.match-pill:hover{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body><div class="app">
