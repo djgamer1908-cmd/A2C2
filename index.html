@@ -34,6 +34,35 @@ body{background:#DDD0C8;color:#323232}
 .compass-needle:after{border-top-color:#d6c9c1}
 @media(prefers-reduced-motion:reduce){.screen{animation:none}.btn{transition:none}}
 
+/* Futuristic compass needle: precision split-fin silhouette with a soft energy glow */
+.compass-needle{
+ width:18px;height:172px;border-radius:0;
+ background:linear-gradient(90deg,#806451 0%,#d9c2a8 24%,#fff3df 48%,#b58b67 72%,#604735 100%);
+ clip-path:polygon(50% 0%,88% 43%,64% 48%,64% 88%,50% 100%,36% 88%,36% 48%,12% 43%);
+ filter:drop-shadow(0 0 5px #c6a98b88) drop-shadow(0 0 13px #c6a98b45);
+}
+.compass-needle:before{
+ top:5px;left:50%;width:7px;height:62px;border:0;
+ background:linear-gradient(180deg,#fff8eb 0%,#d6b58f 58%,#806451 100%);
+ clip-path:polygon(50% 0,100% 82%,50% 100%,0 82%);
+ filter:drop-shadow(0 0 5px #fff2d8);
+}
+.compass-needle:after{
+ left:50%;bottom:12px;width:6px;height:38px;border:0;
+ background:linear-gradient(180deg,#806451,#e8d8c8);
+ clip-path:polygon(50% 100%,100% 0,50% 18%,0 0);
+}
+.wheel-area:before{
+ content:"";position:absolute;inset:7%;border-radius:50%;
+ border:1px solid #c6a98b55;pointer-events:none;
+ box-shadow:inset 0 0 18px #c6a98b14,0 0 18px #c6a98b12;
+}
+.wheel-center{
+ background:radial-gradient(circle at 35% 28%,#6a625b 0%,#323232 52%,#171717 100%);
+ border:2px solid #d7c1a8;box-shadow:0 0 0 4px #c6a98b20,0 0 18px #c6a98b55,0 5px 16px #101b2d40;
+}
+@media(prefers-reduced-motion:reduce){.compass-needle{filter:none}}
+
 /* Motion polish: subtle, purposeful movement throughout the experience */
 @keyframes brandPulse{0%,100%{box-shadow:0 0 0 0 #c6a98b00;transform:translateY(0)}50%{box-shadow:0 0 0 6px #c6a98b16;transform:translateY(-1px)}}
 @keyframes cardBreath{0%,100%{box-shadow:0 18px 48px #32323216,0 0 0 0 #c6a98b00}50%{box-shadow:0 22px 54px #3232321b,0 0 28px 2px #c6a98b24}}
