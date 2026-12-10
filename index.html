@@ -135,17 +135,30 @@ body{background:#DDD0C8;color:#323232}
 .wheel-center{color:transparent;font-size:0}
 .wheel-center svg{display:none}
 
-.analysis-screen{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;background:radial-gradient(circle at 50% 45%,#477d7020 0,transparent 42%);border-radius:28px;overflow:hidden}
-.analysis-animation{width:min(76vw,340px);height:300px;display:grid;place-items:center;position:relative}
-.analysis-animation iframe{position:relative;z-index:2;width:100%;height:100%;border:0;background:transparent}
-.analysis-fallback{position:absolute;width:118px;height:118px;border:3px solid #d9e3df;border-top-color:#368f83;border-right-color:#c6a98b;border-radius:50%;animation:analysisSpin 1.15s linear infinite;box-shadow:0 0 34px #368f8330}
-.analysis-fallback:before,.analysis-fallback:after{content:"";position:absolute;border:1px solid #368f8355;border-radius:50%;inset:-23px;animation:analysisPulse 2s ease-in-out infinite}
-.analysis-fallback:after{inset:-45px;animation-delay:.45s}
-@keyframes analysisSpin{to{transform:rotate(360deg)}}
-@keyframes analysisPulse{0%,100%{transform:scale(.92);opacity:.25}50%{transform:scale(1.08);opacity:.8}}
+.analysis-screen{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:radial-gradient(ellipse at 50% 43%,#368f831c 0,transparent 48%);border-radius:28px;overflow:hidden}
+.analysis-animation{width:min(82vw,360px);height:300px;display:grid;place-items:center;position:relative;isolation:isolate}
+.analysis-animation:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#55c9b52b 0,transparent 68%);filter:blur(8px);animation:analysisBreath 3s ease-in-out infinite}
+.analysis-orbit{position:absolute;width:176px;height:176px;border:1px solid #368f8355;border-radius:50%;box-shadow:0 0 22px #368f831c,inset 0 0 22px #368f8314;animation:analysisSpin 12s linear infinite}
+.analysis-orbit:before,.analysis-orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#62d9c5;box-shadow:0 0 12px 3px #62d9c5;top:18px;left:25px}
+.analysis-orbit:after{width:5px;height:5px;top:auto;left:auto;right:13px;bottom:42px;background:#c6a98b;box-shadow:0 0 12px 3px #c6a98b}
+.analysis-orbit.orbit-two{width:230px;height:230px;border-style:dashed;border-color:#c6a98b66;animation:analysisSpinReverse 18s linear infinite}
+.analysis-orbit.orbit-two:before{top:38px;left:auto;right:20px;width:5px;height:5px;background:#e9d4b7;box-shadow:0 0 10px 2px #c6a98b}
+.analysis-orbit.orbit-two:after{top:auto;left:22px;bottom:34px;width:4px;height:4px}
+.analysis-orbit.orbit-three{width:276px;height:276px;border-color:#368f8326;border-style:dotted;animation:analysisSpin 28s linear infinite}
+.analysis-core{position:relative;width:104px;height:104px;display:grid;place-items:center;border-radius:28px;transform:rotate(45deg);border:1px solid #78d9c899;background:linear-gradient(145deg,#ffffffd9,#dcebe5b8);box-shadow:0 0 24px #368f8350,0 0 70px #368f8328,inset 0 0 18px #fff}
+.analysis-core:before{content:"";position:absolute;inset:9px;border:1px solid #368f8366;border-radius:20px}
+.analysis-core svg{width:62px;height:62px;transform:rotate(-45deg);filter:drop-shadow(0 0 7px #368f8380)}
+.analysis-scan{position:absolute;width:152px;height:2px;background:linear-gradient(90deg,transparent,#62d9c5,transparent);box-shadow:0 0 12px #62d9c5;animation:analysisScan 2.8s ease-in-out infinite;opacity:.8}
 .analysis-title{font-size:clamp(22px,4vw,30px);font-weight:850;letter-spacing:-.04em;color:var(--navy);margin:0}
-.analysis-subtitle{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0}
-@media(prefers-reduced-motion:reduce){.analysis-fallback,.analysis-fallback:before,.analysis-fallback:after{animation:none}}
+.analysis-subtitle{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0}
+.analysis-status{display:flex;align-items:center;gap:7px;margin-top:9px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.analysis-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#368f83;box-shadow:0 0 9px #368f83;animation:analysisBlink 1.2s ease-in-out infinite}
+@keyframes analysisSpin{to{transform:rotate(360deg)}}
+@keyframes analysisSpinReverse{to{transform:rotate(-360deg)}}
+@keyframes analysisBreath{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1.16);opacity:1}}
+@keyframes analysisScan{0%,100%{transform:translateY(-104px);opacity:0}18%,82%{opacity:.9}50%{transform:translateY(104px);opacity:.45}}
+@keyframes analysisBlink{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.analysis-orbit,.analysis-core,.analysis-screen:before,.analysis-scan,.analysis-status:before{animation:none}}
 </style>
 </head>
 <body><div class="app">
@@ -159,7 +172,7 @@ body{background:#DDD0C8;color:#323232}
 <div class="question-card"><h3>◈ Subjects</h3><p>Which school subjects do you enjoy?</p><div class="check-list" id="subjectList"></div></div><div class="question-card"><h3>⌁ Work style</h3><p>How do you prefer to approach a task?</p><div class="check-list" id="workstyleList"></div></div>
 </div><div class="toast" id="questionError"></div><div class="actions"><button class="back-link" onclick="goTo(2)">← Back</button><button class="btn primary" onclick="showResults()">Show me my possibilities →</button></div></div></section>
 <section class="screen" id="screen4"><div class="question-wrap"><div class="question-head"><div class="eyebrow">Brain spark challenge · 03</div><h1>Let’s put your thinking to the test.</h1><p>Five quick questions inspired by your interests, strengths, subjects and preferred work style. Have fun — this is for exploration, not an exam.</p></div><div id="challengeQuestions" class="question-grid"></div><div class="toast" id="challengeError"></div><div class="actions"><button class="back-link" onclick="goTo(3)">← Edit my profile</button></div><div id="challengeFeedback" aria-live="polite"></div><div class="actions" id="challengeContinueRow" hidden><span></span><button class="btn primary" onclick="beginAnalysis()">Analyze with AI →</button></div></div></section>
-<section class="screen" id="screen6"><div class="analysis-screen"><div class="analysis-animation"><div class="analysis-fallback" aria-hidden="true"></div><iframe src="https://lottiefiles.com/free-animation/loading-d868PrRrap" title="Loading animation" loading="eager" referrerpolicy="no-referrer"></iframe></div><h1 class="analysis-title">Analysing with AI</h1><p class="analysis-subtitle">Connecting your interests · strengths · possibilities</p></div></section>
+<section class="screen" id="screen6"><div class="analysis-screen"><div class="analysis-animation" role="img" aria-label="Animated holographic career compass"><div class="analysis-orbit orbit-three"></div><div class="analysis-orbit orbit-two"></div><div class="analysis-orbit"></div><div class="analysis-scan"></div><div class="analysis-core"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 40 27 59 32 40 37 32 59 24 37 5 32 24 27Z" fill="#368f83"/><path d="M32 5 32 59 24 37 5 32 24 27Z" fill="#c6a98b"/><circle cx="32" cy="32" r="5" fill="#fff"/></svg></div></div><h1 class="analysis-title">Analysing with AI</h1><p class="analysis-subtitle">Connecting your interests · strengths · possibilities</p><div class="analysis-status">Mapping your direction</div></div></section>
 <section class="screen" id="screen5"><div class="eyebrow">Your career compass · 04</div><h1 class="display" style="font-size:clamp(34px,4vw,48px);margin-bottom:10px">Explore your <em>possibilities.</em></h1><p class="lead" style="font-size:14px;margin:0 0 24px">Hi <strong id="greetingName">there</strong> — spin the compass to explore careers matched to your selections.</p><div class="results-layout"><div class="wheel-panel"><div class="panel-kicker">Your direction finder</div><h2 class="panel-title">Career compass</h2><p class="panel-sub">The wheel ranks career paths using your profile selections and challenge responses. Spin to reveal one.</p><div class="wheel-area"><div class="wheel" id="careerWheel"><div class="wheel-labels" id="wheelLabels"></div></div><div class="compass-needle" aria-hidden="true"></div><div class="wheel-center" aria-hidden="true"></div></div><div class="spin-row"><button class="btn primary" id="spinButton" onclick="spinWheel()">Spin the compass</button><button class="btn secondary" id="anotherButton" onclick="spinAnotherCareer()" hidden>Explore another match</button></div><p class="spin-note" id="spinNote">Your matches combine your profile selections and five challenge choices.</p></div><div class="detail-panel" id="careerDetails" style="display:none"><div class="career-empty"><div><strong>Your career details will appear here.</strong>Spin the compass to reveal your match.</div></div></div></div><div class="actions"><button class="back-link" onclick="goTo(4)">← Back to challenge</button><button class="btn secondary" onclick="restart()">Start over ↺</button></div></section>
 </main><footer class="footer">Career Compass · A starting point for exploration, not a final decision.</footer></div>
 <script>
