@@ -505,58 +505,54 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
 }
 
 
-/* Pages 2 and 5: viewport-fit layouts without document scrolling */
-.app:has(#screen2.active),.app:has(#screen5.active){height:100vh;height:100svh;min-height:0;overflow:hidden}
-.app:has(#screen2.active) .main,.app:has(#screen5.active) .main{height:calc(100svh - 76px - 48px);min-height:0;flex:1;margin:0 auto;overflow:hidden;align-items:center;padding:clamp(10px,2vh,24px) 0}
-.app:has(#screen2.active) #screen2,.app:has(#screen5.active) #screen5{min-height:0;max-height:100%;overflow:hidden}
+/* Page 2: viewport-fit layout without document scrolling */
+.app:has(#screen2.active){height:100vh;height:100svh;min-height:0;overflow:hidden}
+.app:has(#screen2.active) .main{height:calc(100svh - 76px - 48px);min-height:0;flex:1;margin:0 auto;overflow:hidden;align-items:center;padding:clamp(10px,2vh,24px) 0}
+.app:has(#screen2.active) #screen2{min-height:0;max-height:100%;overflow:hidden}
 .app:has(#screen2.active) #screen2{display:flex;align-items:center;justify-content:center}
 #screen2 .form-card{width:min(100%,1040px);padding:clamp(20px,2.5vh,34px) clamp(24px,3vw,48px)!important}
 #screen2 .form-card>p{margin-bottom:clamp(12px,1.8vh,22px)}
 #screen2 .field-label{margin:clamp(12px,1.8vh,20px) 0 8px}
 #screen2 .class-option span{min-height:clamp(46px,7vh,62px);padding:10px 8px}
 #screen2 .actions{margin-top:clamp(12px,2vh,22px)}
-.app:has(#screen5.active) #screen5{display:flex;flex-direction:column;justify-content:center}
-#screen5>.eyebrow{margin-bottom:8px}
-#screen5>.display{font-size:clamp(28px,3vw,42px)!important;margin:0 0 6px!important}
-#screen5>.lead{font-size:12px!important;line-height:1.35!important;margin:0 0 12px!important}
-#screen5 .results-layout{flex:1;min-height:0;max-width:none;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:16px;align-items:stretch}
-#screen5 .wheel-panel,#screen5 .detail-panel{min-height:0;overflow:hidden;padding:clamp(12px,1.6vw,22px)!important}
-#screen5 .panel-title{font-size:clamp(18px,1.8vw,24px);margin:4px 0}
-#screen5 .panel-sub{font-size:11px;line-height:1.35;margin:0 0 8px}
-#screen5 .wheel-area{width:min(100%,clamp(190px,34vh,330px));margin:4px auto}
-#screen5 .spin-note{margin-top:6px;font-size:10px}
-#screen5 .actions{margin-top:10px}
-#screen5 .detail-panel{overflow-y:auto;overscroll-behavior:contain}
-#screen5 .career-empty{min-height:0;padding:14px}
-#screen5 .detail-section{padding:9px 0}
-#screen5 .detail-section p,#screen5 .detail-section li{font-size:11px;line-height:1.4}
-#screen5 .career-desc{font-size:12px;line-height:1.4}
 @media(max-width:800px){
- .app:has(#screen2.active) .main,.app:has(#screen5.active) .main{height:calc(100svh - 62px - 38px);width:calc(100% - 32px);padding:8px 0}
+ .app:has(#screen2.active) .main{height:calc(100svh - 62px - 38px);width:calc(100% - 32px);padding:8px 0}
  #screen2 .form-card{padding:16px 18px!important}
  #screen2 .form-card h1{font-size:clamp(25px,4vh,34px);margin-bottom:6px}
  #screen2 .form-card>p{font-size:12px;line-height:1.4}
  #screen2 .class-grid{gap:7px}
  #screen2 .class-option span{min-height:42px;padding:8px 5px;font-size:12px}
- #screen5>.display{font-size:clamp(25px,4vh,34px)!important}
- #screen5>.lead{font-size:11px!important;margin-bottom:8px!important}
- #screen5 .results-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px;overflow:hidden}
- #screen5 .wheel-panel,#screen5 .detail-panel{padding:10px!important}
- #screen5 .wheel-area{width:min(42vw,24vh,210px);margin:0 auto}
- #screen5 .panel-sub{display:none}
- #screen5 .wheel-panel{display:grid;grid-template-columns:1fr;align-content:center}
- #screen5 .detail-panel{font-size:11px}
- #screen5 .actions{margin-top:6px}
 }
 @media(max-height:700px){
  #screen2 .form-card{padding-top:14px!important;padding-bottom:14px!important}
  #screen2 .form-card>p{margin-bottom:8px}
  #screen2 .field-label{margin:9px 0 6px}
  #screen2 .class-option span{min-height:38px}
- #screen5 .wheel-area{width:min(100%,28vh,260px)}
- #screen5 .wheel-panel,#screen5 .detail-panel{padding:10px!important}
 }
 
+/* Loading screen: keep the full analysis animation inside the viewport */
+.app:has(#screen6.active){height:100vh;height:100svh;min-height:0;overflow:hidden}
+.app:has(#screen6.active) .main{width:min(100% - 32px,1160px);height:calc(100svh - 76px - 48px);min-height:0;flex:1;margin:0 auto;overflow:hidden;align-items:center;justify-content:center;padding:clamp(8px,2vh,20px) 0}
+.app:has(#screen6.active) #screen6{height:100%;min-height:0;max-height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.app:has(#screen6.active) .analysis-screen{min-height:0;width:100%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.5vh,16px)}
+.app:has(#screen6.active) .analysis-animation{width:min(42vh, min(42vw, 360px));height:min(42vh, min(42vw, 360px));flex:none}
+.app:has(#screen6.active) .analysis-title{margin:0;font-size:clamp(22px,3vw,34px)}
+.app:has(#screen6.active) .analysis-subtitle{margin:0}
+.app:has(#screen6.active) .analysis-status{margin:0}
+.app:has(#screen6.active) .footer{padding:6px 16px;font-size:10px}
+.app:has(#screen6.active) .footer-disclaimer{margin:3px auto 0;font-size:9px;line-height:1.25}
+@media(max-width:800px){
+ .app:has(#screen6.active) .main{height:calc(100svh - 62px - 38px);padding:6px 0}
+ .app:has(#screen6.active) .analysis-animation{width:min(34vh,78vw,300px);height:min(34vh,78vw,300px)}
+ .app:has(#screen6.active) .analysis-title{font-size:clamp(21px,5vw,28px)}
+ .app:has(#screen6.active) .analysis-subtitle{font-size:10px;letter-spacing:.1em}
+}
+@media(max-height:600px){
+ .app:has(#screen6.active) .analysis-screen{gap:5px}
+ .app:has(#screen6.active) .analysis-animation{width:min(32vh,250px);height:min(32vh,250px)}
+ .app:has(#screen6.active) .analysis-title{font-size:21px}
+ .app:has(#screen6.active) .footer-disclaimer{display:none}
+}
 </style>
 </head>
 <body><div class="app">
