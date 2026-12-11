@@ -576,7 +576,7 @@ body{background:#090c12!important}.form-card,.question-card,.wheel-panel,.detail
   display:block!important;position:static!important;flex:0 0 auto!important;
   width:clamp(52px,6vw,76px)!important;height:auto!important;max-width:76px!important;max-height:none!important;
   margin:0!important;padding:0!important;object-fit:contain!important;
-  animation:schoolLogoFloat 2.8s ease-in-out infinite!important;transform-origin:center bottom;will-change:transform;filter:none!important;pointer-events:none!important;
+  animation:schoolLogoFloat 2.8s ease-in-out infinite!important;transform-origin:center bottom;will-change:transform;filter:drop-shadow(0 0 8px #ffffff45)!important;pointer-events:none!important;
 }
 .app:has(#screen1.active) .welcome-school-identity .school-subtitle{
   display:block!important;position:static!important;flex:0 1 auto!important;
@@ -594,13 +594,49 @@ body{background:#090c12!important}.form-card,.question-card,.wheel-panel,.detail
   .app:has(#screen1.active) .welcome-school-identity .school-subtitle{font-size:clamp(14px,4vw,19px)!important}
 }
 
+
+/* Welcome hero: centered vertically with a square future website-logo slot */
+.app:has(#screen1.active) .main{display:flex;align-items:center}
+.app:has(#screen1.active) #screen1{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.app:has(#screen1.active) .intro-grid{
+  width:min(100%,1120px);margin:auto;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(220px, min(30vw,340px));
+  align-items:center;gap:clamp(28px,5vw,72px);
+}
+.app:has(#screen1.active) .welcome-copy{min-width:0;text-align:left}
+.app:has(#screen1.active) .website-logo-placeholder{
+  width:100%;aspect-ratio:1/1;max-width:340px;justify-self:end;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  border:1px dashed color-mix(in srgb,var(--ink) 38%,transparent);
+  border-radius:24px;background:color-mix(in srgb,var(--white) 35%,transparent);
+  color:var(--muted);font-size:13px;letter-spacing:.08em;
+}
+.app:has(#screen1.active) .website-logo-placeholder span{font-size:clamp(26px,4vw,42px);font-weight:700;opacity:.65}
+.app:has(#screen1.active) .website-logo-placeholder small{font-size:12px;letter-spacing:.04em}
+.app:has(#screen1.active) .welcome-school-identity .school-logo-image{
+  filter:drop-shadow(0 0 8px #ffffff45)!important;
+  animation:schoolLogoFloat 2.8s ease-in-out infinite!important;
+}
+@media(max-width:800px){
+  .app:has(#screen1.active) .main{align-items:center}
+  .app:has(#screen1.active) #screen1{height:auto;min-height:100%;align-items:center}
+  .app:has(#screen1.active) .intro-grid{grid-template-columns:minmax(0,1fr) minmax(104px,30vw);gap:14px;align-items:center}
+  .app:has(#screen1.active) .website-logo-placeholder{max-width:none;border-radius:16px}
+  .app:has(#screen1.active) .website-logo-placeholder small{font-size:10px;text-align:center}
+}
+@media(max-width:480px){
+  .app:has(#screen1.active) .intro-grid{grid-template-columns:minmax(0,1fr) minmax(88px,26vw);gap:10px}
+  .app:has(#screen1.active) .display{font-size:clamp(28px,7vw,42px)}
+  .app:has(#screen1.active) .lead{font-size:12px;line-height:1.4}
+}
+
 </style>
 </head>
 <body><div class="app">
 <div class="journey-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="journey-progress-fill" id="journeyProgressFill"></div></div><header class="topbar"><div class="brand"><div class="brand-mark">✳</div><div>AI - Assisted Career Compass</div></div><div class="step-label" id="stepLabel">Welcome · 01 / 05</div></header>
 <div class="welcome-school-identity"><div class="school-card"><img class="school-logo-image" src="https://www.sanacademy.edu.in/images/footer-logo.png" alt="San Academy Pallikaranai logo"><p class="school-subtitle">San Academy Pallikaranai</p></div></div>
 <main class="main">
-<section class="screen active" id="screen1"><div class="intro-grid"><div><h1 class="display">AI - Assisted<br><em>Career Compass</em></h1><p class="lead">A guided career discovery experience that connects what you enjoy, what you’re good at and the subjects you love with possibilities for your future.</p><button class="btn primary" onclick="goTo(2)">Start exploring <span>→</span></button></div></div></section>
+<section class="screen active" id="screen1"><div class="intro-grid"><div class="welcome-copy"><h1 class="display">AI - Assisted<br><em>Career Compass</em></h1><p class="lead">A guided career discovery experience that connects what you enjoy, what you’re good at and the subjects you love with possibilities for your future.</p><button class="btn primary" onclick="goTo(2)">Start exploring <span>→</span></button></div><div class="website-logo-placeholder" aria-label="Website logo placeholder"><span>1:1</span><small>Website logo</small></div></div></section>
 <section class="screen" id="screen2"><div class="form-card"><div class="eyebrow">Let’s get to know you · 01</div><h1>First, the basics.</h1><p>We’ll use these details to make your career exploration more relevant to your school stage.</p><label class="field-label" for="studentName">Your name</label><input class="text-input" id="studentName" type="text" maxlength="60" placeholder="Enter your full name" autocomplete="name"><span class="field-label">Which class are you studying in?</span><div class="class-grid"><label class="class-option"><input type="radio" name="studentClass" value="IX"><span>Class IX</span></label><label class="class-option"><input type="radio" name="studentClass" value="X"><span>Class X</span></label><label class="class-option"><input type="radio" name="studentClass" value="XI"><span>Class XI</span></label><label class="class-option"><input type="radio" name="studentClass" value="XII"><span>Class XII</span></label><label class="class-option"><input type="radio" name="studentClass" value="Other"><span>Other</span></label></div><div class="toast" id="detailsError"></div><div class="actions"><button class="back-link" onclick="goTo(1)">← Back</button><button class="btn primary" onclick="saveDetails()">Continue →</button></div></div></section>
 <section class="screen" id="screen3"><div class="question-wrap"><div class="question-head"><div class="eyebrow">Your profile · 02</div><h1>What makes you, you?</h1><p>Choose all that feel true across all four areas. There are no right or wrong answers.</p></div><div class="question-grid">
 <div class="question-card"><h3>✦ Interests</h3><p>What do you enjoy learning or doing?</p><div class="check-list" id="interestList"></div></div>
