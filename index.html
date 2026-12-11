@@ -772,6 +772,20 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   }
 }
 
+/* Prevent accidental text highlighting while choosing answers on screens 3 and 4 */
+#screen3,
+#screen4{
+  -webkit-user-select:none;
+  user-select:none;
+}
+#screen3 input,
+#screen4 input,
+#screen3 textarea,
+#screen4 textarea{
+  -webkit-user-select:text;
+  user-select:text;
+}
+
 /* Loading screen: hide the header while analysis is running */
 .app:has(#screen6.active) .topbar{
   display:none!important;
