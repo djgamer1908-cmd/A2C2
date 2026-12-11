@@ -694,6 +694,38 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   .app:has(#screen5.active) .wheel-area{width:min(100%,330px)}
   .app:has(#screen5.active) .career-heading{gap:8px}
 }
+/* Keep career compatibility label and score aligned on one row */
+.app:has(#screen5.active) .match-meter{
+  min-width:210px;
+  flex:0 0 auto;
+}
+.app:has(#screen5.active) .match-meter-top{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  white-space:nowrap;
+}
+.app:has(#screen5.active) .match-meter-label{
+  display:inline-block;
+  font-size:10px;
+  line-height:1.2;
+  letter-spacing:.08em;
+  white-space:nowrap;
+}
+.app:has(#screen5.active) .match-meter-value{
+  display:inline-block;
+  flex:0 0 auto;
+  font-size:20px;
+  line-height:1;
+  white-space:nowrap;
+}
+@media(max-width:430px){
+  .app:has(#screen5.active) .match-meter{min-width:0}
+  .app:has(#screen5.active) .match-meter-label{font-size:9px}
+  .app:has(#screen5.active) .match-meter-value{font-size:18px}
+}
 </style>
 </head>
 <body><div class="app">
@@ -708,7 +740,7 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
 </div><div class="toast" id="questionError"></div><div class="actions"><button class="back-link" onclick="goTo(2)">← Back</button><button class="btn primary" onclick="showResults()">Show me my possibilities →</button></div></div></section>
 <section class="screen" id="screen4"><div class="question-wrap"><div class="question-head"><div class="eyebrow">Brain spark challenge · 03</div><h1>Let’s put your thinking to the test.</h1><p>Five quick questions inspired by your interests, strengths, subjects and preferred work style. Have fun — this is for exploration, not an exam.</p></div><div id="challengeQuestions" class="question-grid"></div><div class="toast" id="challengeError"></div><div id="challengeFeedback" aria-live="polite"></div><div class="actions challenge-actions"><button class="back-link" onclick="goTo(3)">← Edit my profile</button><div class="challenge-continue" id="challengeContinueRow" hidden><button class="btn primary" onclick="beginAnalysis()">Analyze with AI →</button></div></div></div></section>
 <section class="screen" id="screen6"><div class="analysis-screen"><div class="analysis-animation" role="img" aria-label="Animated holographic career compass"><div class="analysis-orbit orbit-three"></div><div class="analysis-orbit orbit-two"></div><div class="analysis-orbit"></div><div class="analysis-scan"></div><span class="analysis-particle p1"></span><span class="analysis-particle p2"></span><span class="analysis-particle p3"></span><span class="analysis-particle p4"></span><div class="analysis-core"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 40 27 59 32 40 37 32 59 24 37 5 32 24 27Z" fill="#368f83"/><path d="M32 5 32 59 24 37 5 32 24 27Z" fill="#c6a98b"/><circle cx="32" cy="32" r="5" fill="#fff"/></svg></div></div><h1 class="analysis-title">Analysing with AI</h1><p class="analysis-subtitle">Connecting your interests · strengths · possibilities</p><div class="analysis-status">Mapping your direction</div></div></section>
-<section class="screen" id="screen5"><div class="eyebrow">Your career compass · 04</div><h1 class="display" style="font-size:clamp(34px,4vw,48px);margin-bottom:10px">Explore your <em>possibilities.</em></h1><p class="lead" style="font-size:14px;margin:0 0 24px">Hi <strong id="greetingName">there</strong> — spin the compass to explore careers matched to your selections.</p><div class="results-layout"><div class="wheel-panel"><div class="panel-kicker">Your direction finder</div><h2 class="panel-title">Career compass</h2><p class="panel-sub">The wheel ranks career paths using your profile selections and challenge responses. Spin to reveal one.</p><div class="wheel-area"><div class="wheel" id="careerWheel"><div class="wheel-labels" id="wheelLabels"></div></div><div class="compass-needle" aria-hidden="true"></div><div class="wheel-center" aria-hidden="true"></div></div><div class="spin-row"><button class="btn primary" id="spinButton" onclick="spinWheel()">Spin the compass</button><button class="btn secondary" id="anotherButton" onclick="spinAnotherCareer()" hidden>Explore another match</button></div><p class="spin-note" id="spinNote">Your matches combine your profile selections and five challenge choices.</p></div><div class="detail-panel" id="careerDetails" style="display:none"><div class="career-empty"><div><strong>Your career details will appear here.</strong>Spin the compass to reveal your match.</div></div></div></div><div class="actions"><button class="back-link" onclick="goTo(4)">← Back to challenge</button><button class="btn secondary" onclick="restart()">Start over ↺</button></div></section>
+<section class="screen" id="screen5"><div class="eyebrow">Your career compass</div><h1 class="display" style="font-size:clamp(34px,4vw,48px);margin-bottom:10px">Explore your <em>possibilities.</em></h1><p class="lead" style="font-size:14px;margin:0 0 24px">Hi <strong id="greetingName">there</strong> — spin the compass to explore careers matched to your selections.</p><div class="results-layout"><div class="wheel-panel"><div class="panel-kicker">Your direction finder</div><h2 class="panel-title">Career compass</h2><p class="panel-sub">The wheel ranks career paths using your profile selections and challenge responses. Spin to reveal one.</p><div class="wheel-area"><div class="wheel" id="careerWheel"><div class="wheel-labels" id="wheelLabels"></div></div><div class="compass-needle" aria-hidden="true"></div><div class="wheel-center" aria-hidden="true"></div></div><div class="spin-row"><button class="btn primary" id="spinButton" onclick="spinWheel()">Spin the compass</button><button class="btn secondary" id="anotherButton" onclick="spinAnotherCareer()" hidden>Explore another match</button></div><p class="spin-note" id="spinNote">Your matches combine your profile selections and five challenge choices.</p></div><div class="detail-panel" id="careerDetails" style="display:none"><div class="career-empty"><div><strong>Your career details will appear here.</strong>Spin the compass to reveal your match.</div></div></div></div><div class="actions"><button class="back-link" onclick="goTo(4)">← Back to challenge</button><button class="btn secondary" onclick="restart()">Start over ↺</button></div></section>
 </main><footer class="footer">Career Compass · A starting point for exploration, not a final decision.<p class="footer-disclaimer">This is an exploratory match, not an aptitude test or a prediction of success. A career can be right for you even if it is not highly ranked. Course names, eligibility and entrance requirements can change; confirm details with official institutions and a qualified school counsellor before making decisions.</p></footer><div class="made-by">Made by : Deena</div></div>
 <script>
 const options={
