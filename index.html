@@ -555,6 +555,35 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
  .app:has(#screen6.active) .analysis-title{font-size:21px}
  .app:has(#screen6.active) .footer-disclaimer{display:none}
 }
+
+/* Screen 5: uniformly scale the complete results view to fit between header and footer */
+.app:has(#screen5.active) .main{
+  min-height:0;
+  overflow:hidden;
+  padding:10px 0!important;
+  align-items:center;
+}
+.app:has(#screen5.active) #screen5{
+  zoom:.78;
+  width:128.205%;
+  flex:none;
+}
+@media(max-height:850px){
+  .app:has(#screen5.active) #screen5{zoom:.72;width:138.889%}
+}
+@media(max-height:740px){
+  .app:has(#screen5.active) #screen5{zoom:.64;width:156.25%}
+}
+@media(max-height:640px){
+  .app:has(#screen5.active) #screen5{zoom:.56;width:178.572%}
+}
+@media(max-width:800px){
+  .app:has(#screen5.active) .main{overflow-y:auto;overflow-x:hidden;align-items:flex-start}
+  .app:has(#screen5.active) #screen5{zoom:.82;width:121.951%}
+}
+@media(max-width:800px) and (max-height:740px){
+  .app:has(#screen5.active) #screen5{zoom:.72;width:138.889%}
+}
 </style>
 </head>
 <body><div class="app">
