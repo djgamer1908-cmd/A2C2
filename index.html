@@ -868,17 +868,17 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   display:none!important;
 }
 
-/* Progress visibility and sticky journey header on questionnaire pages */
-.app:has(#screen2.active) .topbar,
-.app:has(#screen3.active) .topbar,
-.app:has(#screen4.active) .topbar{
-  position:sticky;
+/* Keep only the progress indicator fixed while scrolling questionnaire pages */
+.app:has(#screen2.active) .journey-progress,
+.app:has(#screen3.active) .journey-progress,
+.app:has(#screen4.active) .journey-progress{
+  position:fixed;
   top:0;
-  z-index:50;
-  background:rgba(255,253,248,.97);
-  box-shadow:0 5px 18px rgba(45,35,28,.09);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  left:0;
+  right:0;
+  z-index:100;
+  width:100%;
+  pointer-events:none;
 }
 .journey-progress{
   height:3px;
@@ -886,7 +886,7 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   box-shadow:none;
 }
 .journey-progress-fill{
-  background:#806451;
+  background:#a17b60;
   box-shadow:none;
 }
 
