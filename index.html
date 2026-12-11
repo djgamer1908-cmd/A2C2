@@ -555,7 +555,7 @@ body{background:#090c12!important}.form-card,.question-card,.wheel-panel,.detail
 
 /* Strip the old school-card hitbox and decoration; this is now only a logo-and-text wrapper */
 .app:has(#screen1.active) .welcome-school-identity{
-  position:fixed!important;top:10px!important;left:clamp(16px,2vw,28px)!important;
+  position:fixed!important;top:24px!important;left:clamp(16px,2vw,28px)!important;
   z-index:9999!important;width:max-content!important;height:max-content!important;
   margin:0!important;padding:0!important;background:transparent!important;border:0!important;
   box-shadow:none!important;pointer-events:none!important;
@@ -576,7 +576,7 @@ body{background:#090c12!important}.form-card,.question-card,.wheel-panel,.detail
   display:block!important;position:static!important;flex:0 0 auto!important;
   width:clamp(52px,6vw,76px)!important;height:auto!important;max-width:76px!important;max-height:none!important;
   margin:0!important;padding:0!important;object-fit:contain!important;
-  animation:none!important;transform:none!important;filter:none!important;pointer-events:none!important;
+  animation:schoolLogoFloat 2.8s ease-in-out infinite!important;transform-origin:center bottom;will-change:transform;filter:none!important;pointer-events:none!important;
 }
 .app:has(#screen1.active) .welcome-school-identity .school-subtitle{
   display:block!important;position:static!important;flex:0 1 auto!important;
@@ -588,7 +588,7 @@ body{background:#090c12!important}.form-card,.question-card,.wheel-panel,.detail
   animation:none!important;transform:none!important;text-shadow:none!important;
 }
 @media(max-width:800px){
-  .app:has(#screen1.active) .welcome-school-identity{top:8px!important;left:12px!important}
+  .app:has(#screen1.active) .welcome-school-identity{top:18px!important;left:12px!important}
   .app:has(#screen1.active) .welcome-school-identity .school-card{gap:9px!important}
   .app:has(#screen1.active) .welcome-school-identity .school-logo-image{width:48px!important;max-width:48px!important}
   .app:has(#screen1.active) .welcome-school-identity .school-subtitle{font-size:clamp(14px,4vw,19px)!important}
