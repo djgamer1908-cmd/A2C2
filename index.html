@@ -833,3 +833,7 @@ function spinToCareer(index,firstSpin=false){if(spinning||index<0||index>=ranked
 function restart(){student={name:"",grade:"",interest:[],strength:[],subject:[],workstyle:[]};document.getElementById("studentName").value="";document.querySelectorAll('input[name="studentClass"]').forEach(x=>x.checked=false);document.querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=false);document.getElementById("questionError").textContent="";goTo(1)}
 makeChecks();
 </script></body></html>
+
+/* Show the school identity only on the welcome screen */
+.welcome-school-identity{display:none!important}
+.app:has(#screen1.active) .welcome-school-identity{display:flex!important}
