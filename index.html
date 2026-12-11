@@ -736,6 +736,42 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   .app:has(#screen5.active) .match-meter-value{font-size:18px}
 }
 
+/* Screen 5: staged reveal — compass shifts left before career details appear */
+.app:has(#screen5.active) .results-layout{
+  transition:max-width .75s cubic-bezier(.22,.75,.25,1),width .75s cubic-bezier(.22,.75,.25,1);
+}
+.app:has(#screen5.active) .results-layout.revealed .wheel-panel{
+  animation:compassShiftLeft .72s cubic-bezier(.2,.75,.25,1) both!important;
+}
+.app:has(#screen5.active) .results-layout.revealed .detail-panel{
+  animation:careerDetailsEnter .62s cubic-bezier(.2,.75,.25,1) .48s both!important;
+}
+@keyframes compassShiftLeft{
+  0%{opacity:1;transform:translateX(0)}
+  65%{transform:translateX(-30px)}
+  100%{opacity:1;transform:translateX(-18px)}
+}
+@keyframes careerDetailsEnter{
+  0%{opacity:0;transform:translateX(34px)}
+  100%{opacity:1;transform:translateX(0)}
+}
+@media(max-width:800px){
+  .app:has(#screen5.active) .results-layout.revealed .wheel-panel{
+    animation:compassShiftMobile .55s ease both!important;
+  }
+  .app:has(#screen5.active) .results-layout.revealed .detail-panel{
+    animation:careerDetailsMobile .55s ease .28s both!important;
+  }
+  @keyframes compassShiftMobile{
+    from{opacity:1;transform:translateY(0)}
+    to{opacity:1;transform:translateY(-8px)}
+  }
+  @keyframes careerDetailsMobile{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+
 /* Loading screen: hide the header while analysis is running */
 .app:has(#screen6.active) .topbar{
   display:none!important;
