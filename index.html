@@ -496,6 +496,28 @@ body{background:#090c12!important}.form-card,.question-card,.wheel-panel,.detail
 #bestMatchButton.slide-up{animation:bestMatchSlideUp .45s cubic-bezier(.2,.7,.2,1) both}
 #bestMatchButton[hidden]{display:none!important}
 
+/* Welcome screen: school identity sits at the top-left; keep the hero box empty */
+.app:has(#screen1.active) .intro-grid{grid-template-columns:1fr;align-items:start;gap:0}
+.app:has(#screen1.active) .intro-grid>div:first-child{grid-row:2}
+.app:has(#screen1.active) .school-card{
+  grid-row:1;justify-self:start;align-self:start;
+  width:100%;height:auto;min-height:0;padding:0;margin:0 0 clamp(22px,4vh,42px);
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  overflow:visible;
+}
+.app:has(#screen1.active) .school-logo-image{width:clamp(58px,7vw,88px);height:auto;max-height:none;object-fit:contain;flex:0 0 auto}
+.app:has(#screen1.active) .school-subtitle{
+  margin:0;color:var(--ink);font-family:"Algerian",Georgia,serif;
+  font-size:clamp(19px,2.2vw,28px);font-weight:400;letter-spacing:.02em;
+  line-height:1.1;text-align:left;
+}
+@media(max-width:800px){
+  .app:has(#screen1.active) .school-card{margin-bottom:clamp(12px,2vh,20px);gap:12px}
+  .app:has(#screen1.active) .school-logo-image{width:58px}
+  .app:has(#screen1.active) .school-subtitle{font-size:clamp(17px,4.5vw,22px)}
+}
+
 </style>
 </head>
 <body><div class="app">
