@@ -786,6 +786,71 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   user-select:text;
 }
 
+/* Watermelon UI-inspired polish: shimmer actions, tactile choices and lively cards */
+.btn{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  transition:transform .24s cubic-bezier(.2,.75,.25,1),box-shadow .24s ease,background-color .24s ease;
+}
+.btn:after{
+  content:"";
+  position:absolute;
+  inset:-20% auto -20% -55%;
+  width:38%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:translateX(-150%) skewX(-18deg);
+  transition:transform .7s cubic-bezier(.2,.7,.2,1);
+  pointer-events:none;
+  z-index:0;
+}
+.btn:hover:after{transform:translateX(520%) skewX(-18deg)}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.975)}
+.btn>*{position:relative;z-index:1}
+.question-card,
+.form-card,
+.school-card,
+.wheel-panel,
+.detail-panel{
+  transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s ease,border-color .32s ease;
+}
+.question-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 34px rgba(0,0,0,.18);
+  border-color:#c6a98b!important;
+}
+.check-option span,
+.class-option span{
+  transition:transform .2s cubic-bezier(.2,.75,.25,1),box-shadow .2s ease,border-color .2s ease,background-color .2s ease;
+}
+.check-option span:hover,
+.class-option span:hover{
+  transform:translateY(-2px);
+  box-shadow:0 7px 16px rgba(0,0,0,.12);
+}
+.check-option input:checked+span,
+.class-option input:checked+span{
+  box-shadow:0 0 0 2px rgba(198,169,139,.22),0 8px 18px rgba(0,0,0,.12);
+}
+.school-card{
+  transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s ease;
+}
+.school-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 24px 54px rgba(0,0,0,.28),0 0 34px rgba(198,169,139,.12);
+}
+@media(hover:none){
+  .question-card:hover,.check-option span:hover,.class-option span:hover,.school-card:hover{
+    transform:none;
+    box-shadow:inherit;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.btn:after,.question-card,.form-card,.school-card,.wheel-panel,.detail-panel,
+  .check-option span,.class-option span{transition:none!important}
+  .btn:after{display:none}
+}
+
 /* Loading screen: hide the header while analysis is running */
 .app:has(#screen6.active) .topbar{
   display:none!important;
