@@ -361,3 +361,30 @@ function spinToCareer(index,firstSpin=false){if(spinning||index<0||index>=ranked
 function restart(){student={name:"",grade:"",interest:[],strength:[],subject:[],workstyle:[]};document.getElementById("studentName").value="";document.querySelectorAll('input[name="studentClass"]').forEach(x=>x.checked=false);document.querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=false);document.getElementById("questionError").textContent="";goTo(1)}
 makeChecks();
 </script></body></html>
+
+/* Tactile compass interaction: a soft spring bounce on hover and touch */
+.wheel-area{
+  transform:translateY(0) scale(1);
+  transform-origin:center;
+  transition:transform .55s cubic-bezier(.2,.85,.25,1),filter .55s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+@keyframes compassHoverBounce{
+  0%,100%{transform:translateY(0) scale(1)}
+  35%{transform:translateY(-9px) scale(1.018)}
+  65%{transform:translateY(2px) scale(.995)}
+}
+@media(hover:hover) and (pointer:fine){
+  .wheel-area:hover{
+    animation:compassHoverBounce .8s cubic-bezier(.2,.75,.25,1) both;
+    filter:drop-shadow(0 12px 18px #80645120);
+  }
+}
+.wheel-area:active{
+  transform:translateY(2px) scale(.975);
+  transition-duration:.16s;
+}
+@media(prefers-reduced-motion:reduce){
+  .wheel-area{transition:none}
+  .wheel-area:hover{animation:none;filter:none}
+}
