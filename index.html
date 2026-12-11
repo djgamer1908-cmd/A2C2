@@ -477,6 +477,11 @@ body,body{background:radial-gradient(ellipse at 50% -15%,#1b2634 0%,#0b0f17 52%,
  #screen4 .challenge-continue{justify-content:flex-end}
 }
 
+
+
+/* Latest header behaviour: keep navigation visible while scrolling */
+.topbar{position:sticky;top:0;z-index:1000;flex:none;background:rgba(24,24,24,.94)!important;border-bottom:1px solid #c6a98b44!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+
 </style>
 </head>
 <body><div class="app">
@@ -614,6 +619,3 @@ function spinToCareer(index,firstSpin=false){if(spinning||index<0||index>=ranked
 function restart(){student={name:"",grade:"",interest:[],strength:[],subject:[],workstyle:[]};document.getElementById("studentName").value="";document.querySelectorAll('input[name="studentClass"]').forEach(x=>x.checked=false);document.querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=false);document.getElementById("questionError").textContent="";goTo(1)}
 makeChecks();
 </script></body></html>
-
-/* Latest header behaviour: keep navigation visible while scrolling */
-.topbar{position:sticky;top:0;z-index:1000;flex:none;background:rgba(24,24,24,.94)!important;border-bottom:1px solid #c6a98b44!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
