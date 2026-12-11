@@ -881,15 +881,17 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   -webkit-backdrop-filter:blur(14px);
 }
 .journey-progress{
-  height:7px;
-  background:#d9c9bd;
-  box-shadow:inset 0 1px 2px rgba(45,35,28,.12);
+  height:3px;
+  background:transparent;
+  box-shadow:none;
 }
 .journey-progress-fill{
-  background:linear-gradient(90deg,#287f76 0%,#56a99a 55%,#c49a69 100%);
-  box-shadow:0 0 9px rgba(40,127,118,.35);
+  background:#806451;
+  box-shadow:none;
 }
 
+/* Hide the header on the welcome and loading screens */
+.app:has(#screen1.active) .topbar,
 /* Loading screen: hide the header while analysis is running */
 .app:has(#screen6.active) .topbar{
   display:none!important;
