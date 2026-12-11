@@ -584,6 +584,43 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
 @media(max-width:800px) and (max-height:740px){
   .app:has(#screen5.active) #screen5{zoom:.72;width:138.889%}
 }
+
+/* Screen 5 compass alignment and motion cleanup */
+.app:has(#screen5.active) .wheel-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  text-align:center!important;
+}
+.app:has(#screen5.active) .wheel-panel > .panel-kicker,
+.app:has(#screen5.active) .wheel-panel > .panel-title,
+.app:has(#screen5.active) .wheel-panel > .panel-sub{
+  width:100%;
+  text-align:center!important;
+}
+.app:has(#screen5.active) .wheel-area{
+  align-self:center!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  animation:none!important;
+  transform:none!important;
+  filter:none!important;
+  transition:none!important;
+}
+.app:has(#screen5.active) .wheel-area:hover,
+.app:has(#screen5.active) .wheel-area:active{
+  animation:none!important;
+  transform:none!important;
+  filter:none!important;
+}
+.app:has(#screen5.active) .wheel{
+  animation:none!important;
+}
+.app:has(#screen5.active) .wheel-center,
+.app:has(#screen5.active) .wheel-panel:hover .wheel-center{
+  transform:none!important;
+  transition:none!important;
+}
 </style>
 </head>
 <body><div class="app">
