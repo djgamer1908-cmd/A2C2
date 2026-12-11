@@ -479,8 +479,17 @@ body,body{background:radial-gradient(ellipse at 50% -15%,#1b2634 0%,#0b0f17 52%,
 
 
 
-/* Latest header behaviour: keep navigation visible while scrolling */
-.topbar{position:sticky;top:0;z-index:1000;flex:none;background:rgba(24,24,24,.94)!important;border-bottom:1px solid #c6a98b44!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+/* Header returns to normal document flow; it scrolls with the page */
+.topbar{
+  position:relative!important;
+  top:auto!important;
+  z-index:1!important;
+  flex:none;
+  background:rgba(24,24,24,.94)!important;
+  border-bottom:1px solid #c6a98b44!important;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
 
 
 /* First screen: lock the welcome layout to the viewport and center it */
