@@ -535,15 +535,14 @@ body{background:#090c12!important}.form-card,.question-card,.wheel-panel,.detail
   font-size:clamp(16px,1.8vw,23px);font-weight:400;letter-spacing:.02em;
   line-height:1.1;text-align:left;
 }
-.app:has(#screen1.active) .intro-grid{width:100%;grid-template-columns:1fr;align-items:center}
-.app:has(#screen1.active) .intro-grid>div:first-child{width:min(100%,820px);margin:0 auto;text-align:center}
-.app:has(#screen1.active) .intro-grid .lead{margin-left:auto;margin-right:auto}
+.app:has(#screen1.active) .intro-grid{width:100%;grid-template-columns:1fr;align-items:start}
+.app:has(#screen1.active) .intro-grid>div:first-child{width:auto;margin:0;text-align:left}
+.app:has(#screen1.active) .intro-grid .lead{margin-left:0;margin-right:0}
 @media(max-width:800px){
   .app:has(#screen1.active) #screen1{min-height:calc(100svh - 62px)}
   .app:has(#screen1.active) .school-card{top:0;gap:9px}
   .app:has(#screen1.active) .school-logo-image{width:48px}
   .app:has(#screen1.active) .school-subtitle{font-size:clamp(14px,4vw,19px)}
-  .app:has(#screen1.active) .intro-grid{padding-top:76px}
 }
 
 </style>
