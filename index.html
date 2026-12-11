@@ -868,22 +868,24 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   display:none!important;
 }
 
-/* Keep only the progress indicator fixed while scrolling questionnaire pages */
-.app:has(#screen2.active) .journey-progress,
-.app:has(#screen3.active) .journey-progress,
-.app:has(#screen4.active) .journey-progress{
+/* Progress bar is outside the header so it stays fixed independently */
+.journey-progress{
+  display:none;
   position:fixed;
   top:0;
   left:0;
   right:0;
-  z-index:100;
+  z-index:1000;
   width:100%;
-  pointer-events:none;
-}
-.journey-progress{
   height:5px;
   background:transparent;
   box-shadow:none;
+  pointer-events:none;
+}
+.app:has(#screen2.active) .journey-progress,
+.app:has(#screen3.active) .journey-progress,
+.app:has(#screen4.active) .journey-progress{
+  display:block;
 }
 .journey-progress-fill{
   background:#c18b65;
@@ -899,7 +901,7 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
 </style>
 </head>
 <body><div class="app">
-<header class="topbar"><div class="brand"><div class="brand-mark">✳</div><div>AI - Assisted Career Compass</div></div><div class="step-label" id="stepLabel">Welcome · 01 / 05</div><div class="journey-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="journey-progress-fill" id="journeyProgressFill"></div></div></header>
+<div class="journey-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="journey-progress-fill" id="journeyProgressFill"></div></div><header class="topbar"><div class="brand"><div class="brand-mark">✳</div><div>AI - Assisted Career Compass</div></div><div class="step-label" id="stepLabel">Welcome · 01 / 05</div></header>
 <main class="main">
 <section class="screen active" id="screen1"><div class="intro-grid"><div><h1 class="display">AI - Assisted<br><em>Career Compass</em></h1><p class="lead">A guided career discovery experience that connects what you enjoy, what you’re good at and the subjects you love with possibilities for your future.</p><button class="btn primary" onclick="goTo(2)">Start exploring <span>→</span></button></div><div class="school-card"><img class="school-logo-image" src="https://www.sanacademy.edu.in/images/footer-logo.png" alt="San Academy Pallikaranai logo"><p class="school-subtitle">San Academy Pallikaranai</p></div></div></section>
 <section class="screen" id="screen2"><div class="form-card"><div class="eyebrow">Let’s get to know you · 01</div><h1>First, the basics.</h1><p>We’ll use these details to make your career exploration more relevant to your school stage.</p><label class="field-label" for="studentName">Your name</label><input class="text-input" id="studentName" type="text" maxlength="60" placeholder="Enter your full name" autocomplete="name"><span class="field-label">Which class are you studying in?</span><div class="class-grid"><label class="class-option"><input type="radio" name="studentClass" value="IX"><span>Class IX</span></label><label class="class-option"><input type="radio" name="studentClass" value="X"><span>Class X</span></label><label class="class-option"><input type="radio" name="studentClass" value="XI"><span>Class XI</span></label><label class="class-option"><input type="radio" name="studentClass" value="XII"><span>Class XII</span></label><label class="class-option"><input type="radio" name="studentClass" value="Other"><span>Other</span></label></div><div class="toast" id="detailsError"></div><div class="actions"><button class="back-link" onclick="goTo(1)">← Back</button><button class="btn primary" onclick="saveDetails()">Continue →</button></div></div></section>
