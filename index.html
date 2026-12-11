@@ -657,6 +657,42 @@ body{background:#090c12!important}.form-card,.question-card,.wheel-panel,.detail
   }
 }
 
+
+/* Make the logo placeholder span the full welcome content height */
+.app:has(#screen1.active) .welcome-copy{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) clamp(150px,22vw,280px);
+  grid-template-rows:auto 1fr auto;
+  align-items:stretch;column-gap:clamp(20px,4vw,56px);row-gap:clamp(16px,2.5vh,26px);
+}
+.app:has(#screen1.active) .welcome-heading-row{display:contents!important}
+.app:has(#screen1.active) .welcome-heading-row .display{
+  grid-column:1;grid-row:1;align-self:center;
+}
+.app:has(#screen1.active) .welcome-heading-row .website-logo-placeholder{
+  grid-column:2;grid-row:1 / 4;align-self:stretch;
+  width:100%;height:100%;min-height:0;max-width:none;aspect-ratio:auto;
+}
+.app:has(#screen1.active) .welcome-copy>.lead{
+  grid-column:1;grid-row:2;margin:0!important;align-self:center;
+}
+.app:has(#screen1.active) .welcome-copy>.btn.primary{
+  grid-column:1;grid-row:3;justify-self:start;align-self:end;
+}
+@media(max-width:800px){
+  .app:has(#screen1.active) .welcome-copy{
+    grid-template-columns:minmax(0,1fr) clamp(104px,27vw,170px);
+    column-gap:14px;row-gap:14px;
+  }
+}
+@media(max-width:480px){
+  .app:has(#screen1.active) .welcome-copy{
+    grid-template-columns:minmax(0,1fr) clamp(88px,25vw,118px);
+    column-gap:10px;row-gap:12px;
+  }
+  .app:has(#screen1.active) .welcome-heading-row .website-logo-placeholder{border-radius:12px}
+}
+
 </style>
 </head>
 <body><div class="app">
