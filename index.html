@@ -483,13 +483,13 @@ body{background:#090c12!important}.form-card,.question-card,.wheel-panel,.detail
 .app:has(#screen5.active) .career-title-copy .match-track{margin:7px 0 0;height:7px}
 @media(max-width:520px){.app:has(#screen5.active) .career-heading{flex-direction:row}.app:has(#screen5.active) .career-title-copy .match-meter{width:100%;max-width:260px;padding:7px 8px}.app:has(#screen5.active) .career-title-copy .match-meter-label{font-size:8px}.app:has(#screen5.active) .career-title-copy .match-meter-value{font-size:17px}}
 
-/* Keep the profession portrait on the right of the title and match meter */
+/* Keep the profession portrait on the left of the title and match meter */
 .app:has(#screen5.active) .career-heading{display:flex;flex-direction:column;align-items:stretch;gap:12px}
-.app:has(#screen5.active) .career-title-row{display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;gap:18px;width:100%;height:auto}
-.app:has(#screen5.active) .career-title-copy{min-width:0}
-.app:has(#screen5.active) .career-image-placeholder{grid-column:2;grid-row:1;justify-self:end;align-self:center}
+.app:has(#screen5.active) .career-title-row{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:18px;width:100%;height:auto}
+.app:has(#screen5.active) .career-title-copy{grid-column:2;grid-row:1;min-width:0}
+.app:has(#screen5.active) .career-image-placeholder{grid-column:1;grid-row:1;justify-self:start;align-self:center}
 @media(max-width:520px){
-  .app:has(#screen5.active) .career-title-row{grid-template-columns:minmax(0,1fr) 96px;gap:12px}
+  .app:has(#screen5.active) .career-title-row{grid-template-columns:96px minmax(0,1fr);gap:12px}
   .app:has(#screen5.active) .career-image-placeholder{width:96px;flex-basis:96px}
 }
 </style>
