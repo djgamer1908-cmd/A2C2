@@ -851,6 +851,12 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   .btn:after{display:none}
 }
 
+/* Pages 3 and 4: option hover lifts upward instead of shifting sideways */
+#screen3 .check-option span:hover,
+#screen4 .check-option span:hover{
+  transform:translateY(-3px)!important;
+}
+
 /* Page 5 compass: remove the white inner circular ring */
 .app:has(#screen5.active) .wheel:after{
   content:none!important;
