@@ -556,36 +556,47 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
  .app:has(#screen6.active) .footer-disclaimer{display:none}
 }
 
-/* Screen 5: uniformly scale the complete results view to fit between header and footer */
+/* Screen 5: larger, balanced layout with no clipped career details */
 .app:has(#screen5.active) .main{
+  width:min(calc(100% - 64px),1560px);
   min-height:0;
-  overflow:hidden;
-  padding:10px 0!important;
-  align-items:center;
+  height:auto;
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding:26px 0 30px!important;
+  align-items:stretch;
 }
 .app:has(#screen5.active) #screen5{
-  zoom:.78;
-  width:128.205%;
+  width:100%;
+  max-width:none;
   flex:none;
+  zoom:1;
 }
-@media(max-height:850px){
-  .app:has(#screen5.active) #screen5{zoom:.72;width:138.889%}
+.app:has(#screen5.active) #screen5 > .eyebrow,
+.app:has(#screen5.active) #screen5 > .display,
+.app:has(#screen5.active) #screen5 > .lead{
+  text-align:center;
 }
-@media(max-height:740px){
-  .app:has(#screen5.active) #screen5{zoom:.64;width:156.25%}
+.app:has(#screen5.active) .results-layout{
+  width:min(100%,760px);
+  max-width:100%;
+  margin:26px auto 0;
+  gap:26px;
+  grid-template-columns:minmax(0,1fr);
 }
-@media(max-height:640px){
-  .app:has(#screen5.active) #screen5{zoom:.56;width:178.572%}
+.app:has(#screen5.active) .results-layout.revealed{
+  width:100%;
+  max-width:100%;
+  grid-template-columns:minmax(380px,.92fr) minmax(0,1.08fr);
+  align-items:stretch;
+  gap:26px;
 }
-@media(max-width:800px){
-  .app:has(#screen5.active) .main{overflow-y:auto;overflow-x:hidden;align-items:flex-start}
-  .app:has(#screen5.active) #screen5{zoom:.82;width:121.951%}
+.app:has(#screen5.active) .wheel-panel,
+.app:has(#screen5.active) .detail-panel{
+  min-width:0;
+  padding:clamp(26px,2.2vw,36px);
+  border-radius:26px;
 }
-@media(max-width:800px) and (max-height:740px){
-  .app:has(#screen5.active) #screen5{zoom:.72;width:138.889%}
-}
-
-/* Screen 5 compass alignment and motion cleanup */
 .app:has(#screen5.active) .wheel-panel{
   display:flex!important;
   flex-direction:column!important;
@@ -598,10 +609,12 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   width:100%;
   text-align:center!important;
 }
+.app:has(#screen5.active) .panel-title{font-size:clamp(27px,2.1vw,32px)}
+.app:has(#screen5.active) .panel-sub{font-size:14px;line-height:1.65}
 .app:has(#screen5.active) .wheel-area{
+  width:min(100%,clamp(360px,34vw,470px));
+  margin:20px auto 14px;
   align-self:center!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
   animation:none!important;
   transform:none!important;
   filter:none!important;
@@ -613,13 +626,52 @@ html:has(.app #screen1.active),body:has(.app #screen1.active){height:100%;overfl
   transform:none!important;
   filter:none!important;
 }
-.app:has(#screen5.active) .wheel{
-  animation:none!important;
-}
+.app:has(#screen5.active) .wheel{animation:none!important}
 .app:has(#screen5.active) .wheel-center,
 .app:has(#screen5.active) .wheel-panel:hover .wheel-center{
   transform:none!important;
   transition:none!important;
+}
+.app:has(#screen5.active) .detail-panel{
+  display:flex;
+  flex-direction:column;
+  overflow-wrap:anywhere;
+}
+.app:has(#screen5.active) .career-heading{flex-wrap:wrap}
+.app:has(#screen5.active) .career-heading h2{font-size:clamp(28px,2.5vw,38px)}
+.app:has(#screen5.active) .career-desc{font-size:15px;line-height:1.75}
+.app:has(#screen5.active) .detail-section{padding:20px 0}
+.app:has(#screen5.active) .detail-section h4{font-size:13px}
+.app:has(#screen5.active) .detail-section p,
+.app:has(#screen5.active) .detail-section li{font-size:14px;line-height:1.7}
+.app:has(#screen5.active) .pathway{padding:17px 19px}
+.app:has(#screen5.active) .actions{margin-top:22px}
+@media(max-width:1050px){
+  .app:has(#screen5.active) .main{width:min(calc(100% - 40px),900px)}
+  .app:has(#screen5.active) .results-layout.revealed{
+    grid-template-columns:minmax(320px,.85fr) minmax(0,1.15fr);
+    gap:18px;
+  }
+  .app:has(#screen5.active) .wheel-area{width:min(100%,390px)}
+}
+@media(max-width:800px){
+  .app:has(#screen5.active) .main{width:calc(100% - 32px);padding:20px 0 28px!important}
+  .app:has(#screen5.active) .results-layout,
+  .app:has(#screen5.active) .results-layout.revealed{
+    width:100%;
+    grid-template-columns:minmax(0,1fr);
+    gap:18px;
+  }
+  .app:has(#screen5.active) .wheel-area{width:min(100%,390px)}
+  .app:has(#screen5.active) .results-layout.revealed .wheel-panel,
+  .app:has(#screen5.active) .results-layout.revealed .detail-panel{animation:none}
+}
+@media(max-width:430px){
+  .app:has(#screen5.active) .main{width:calc(100% - 24px)}
+  .app:has(#screen5.active) .wheel-panel,
+  .app:has(#screen5.active) .detail-panel{padding:22px}
+  .app:has(#screen5.active) .wheel-area{width:min(100%,330px)}
+  .app:has(#screen5.active) .career-heading{gap:8px}
 }
 </style>
 </head>
