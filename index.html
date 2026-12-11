@@ -252,6 +252,143 @@ body{background:#DDD0C8;color:#323232}
   .wheel-area{transition:none}
   .wheel-area:hover{animation:none;filter:none}
 }
+
+/* Editorial layout refresh: distinctive card rhythm without changing app behaviour */
+.question-wrap{max-width:1040px}
+.question-head{max-width:760px;margin-bottom:34px}
+.question-head h1{max-width:700px;line-height:1.02}
+#screen3 .question-grid{
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+#screen3 .question-card{
+  position:relative;
+  grid-column:span 6;
+  min-height:100%;
+  padding:26px 26px 24px;
+  border-radius:24px 24px 24px 7px;
+  border:1px solid #cbbdb5;
+  border-top:3px solid #806451;
+  box-shadow:0 10px 26px #3232320b;
+  overflow:hidden;
+}
+#screen3 .question-card:nth-child(1){grid-column:span 7}
+#screen3 .question-card:nth-child(2){grid-column:span 5}
+#screen3 .question-card:nth-child(3){grid-column:span 5}
+#screen3 .question-card:nth-child(4){grid-column:span 7}
+#screen3 .question-card:after{
+  content:"";
+  position:absolute;
+  right:-34px;top:-42px;
+  width:116px;height:116px;
+  border:1px solid #80645120;
+  border-radius:50%;
+  pointer-events:none;
+}
+#screen3 .question-card h3{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 8px;
+  font-size:19px;
+  letter-spacing:-.025em;
+}
+#screen3 .question-card>p{margin-bottom:20px;font-size:13px}
+#screen3 .check-list{gap:8px}
+#screen3 .check-option span{
+  min-height:43px;
+  padding:11px 13px;
+  border-radius:8px 14px 14px 8px;
+  border-color:#e3d9d2;
+}
+#screen3 .check-option span:hover{transform:translateX(4px)}
+#screen4 #challengeQuestions{
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+#screen4 #challengeQuestions .question-card{
+  grid-column:span 6;
+  padding:25px;
+  border-radius:22px 22px 22px 7px;
+  border-top:3px solid #806451;
+  box-shadow:0 10px 26px #3232320b;
+}
+#screen4 #challengeQuestions .question-card:nth-child(1){grid-column:span 7}
+#screen4 #challengeQuestions .question-card:nth-child(2){grid-column:span 5}
+#screen4 #challengeQuestions .question-card:nth-child(3){grid-column:span 5}
+#screen4 #challengeQuestions .question-card:nth-child(4){grid-column:span 7}
+#screen4 #challengeQuestions .question-card:nth-child(5){grid-column:span 12}
+#screen4 #challengeQuestions .question-card:nth-child(5) .check-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px 12px;
+}
+#screen4 #challengeQuestions .question-card h3{
+  font-size:16px;
+  letter-spacing:-.02em;
+  margin-bottom:10px;
+}
+#screen4 #challengeQuestions .question-card>p{
+  font-size:14px;
+  max-width:620px;
+  margin-bottom:18px;
+}
+#screen4 #challengeQuestions .check-option span{
+  min-height:46px;
+  padding:12px 14px;
+  border-radius:8px 14px 14px 8px;
+}
+.form-card{
+  max-width:760px;
+  border-radius:28px 28px 28px 8px;
+  padding:clamp(28px,5vw,54px);
+  box-shadow:0 18px 44px #32323212;
+}
+.class-grid{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:12px;
+}
+.class-option{grid-column:span 2}
+.class-option:nth-child(4){grid-column:2 / span 2}
+.class-option:nth-child(5){grid-column:4 / span 2}
+.class-option span{
+  min-height:66px;
+  border-radius:8px 16px 16px 8px;
+  border-color:#d7c8be;
+  font-size:14px;
+}
+.class-option span:hover{transform:translateY(-3px);border-color:#806451}
+.actions{margin-top:34px}
+@media(max-width:800px){
+  #screen3 .question-grid,#screen4 #challengeQuestions{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  #screen3 .question-card,#screen3 .question-card:nth-child(n),
+  #screen4 #challengeQuestions .question-card,
+  #screen4 #challengeQuestions .question-card:nth-child(n){grid-column:span 1}
+  #screen4 #challengeQuestions .question-card:nth-child(5){grid-column:span 2}
+  #screen3 .question-card{padding:20px}
+  #screen4 #challengeQuestions .question-card{padding:20px}
+}
+@media(max-width:560px){
+  #screen3 .question-grid,#screen4 #challengeQuestions{grid-template-columns:minmax(0,1fr);gap:12px}
+  #screen3 .question-card,#screen3 .question-card:nth-child(n),
+  #screen4 #challengeQuestions .question-card,
+  #screen4 #challengeQuestions .question-card:nth-child(n){grid-column:1}
+  #screen4 #challengeQuestions .question-card:nth-child(5) .check-list{grid-template-columns:1fr}
+  #screen3 .question-card,#screen4 #challengeQuestions .question-card{padding:19px 17px}
+  .class-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .class-option,.class-option:nth-child(4),.class-option:nth-child(5){grid-column:auto}
+  .class-option span{min-height:58px}
+  .question-head{margin-bottom:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  #screen3 .check-option span,#screen4 #challengeQuestions .check-option span,
+  .class-option span{transition:none}
+}
+
 </style>
 </head>
 <body><div class="app">
