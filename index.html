@@ -1,12 +1,3 @@
-const SCORE_WEIGHTS={interest:15,strength:20,subject:15,workstyle:15,scenario:35};
-const SCENARIO_SECONDARY={
- engineering:["technology","innovation","research"],technology:["engineering","research","innovation","design"],
- healthcare:["psychology","research","teaching","government"],business:["government","innovation","technology"],
- design:["innovation","technology","teaching","psychology"],teaching:["psychology","government","healthcare","design"],
- research:["technology","engineering","healthcare","psychology","innovation"],government:["business","teaching","psychology","healthcare"],
- psychology:["healthcare","teaching","research","government"],innovation:["engineering","technology","design","research","business"]
-};
-function scenarioRelevance(primary,id){return primary===id?1:(SCENARIO_SECONDARY[primary]||[]).includes(id)?.35:0}
 <!doctype html>
 <html lang="en">
 <head>
@@ -792,6 +783,16 @@ button:hover,.btn:hover{filter:brightness(1.045);box-shadow:0 8px 22px rgba(33,5
 <section class="screen" id="screen5"><div class="eyebrow">Your career compass</div><h1 class="display" style="font-size:clamp(38.08px,4.48vw,53.76px);margin-bottom:10px">Explore your <em>possibilities.</em></h1><p class="lead" style="font-size:15.68px;margin:0 0 24px">Hi <strong id="greetingName">there</strong> — spin the compass to explore careers matched to your selections.</p><div class="results-layout"><div class="wheel-panel"><div class="panel-kicker">Your direction finder</div><h2 class="panel-title">Career compass</h2><p class="panel-sub">The wheel ranks career paths using your profile selections and challenge responses. Spin to reveal one.</p><div class="wheel-area"><div class="wheel" id="careerWheel"><div class="wheel-labels" id="wheelLabels"></div></div><div class="compass-needle" aria-hidden="true"></div><div class="wheel-center" aria-hidden="true"></div></div><div class="spin-row"><button class="btn primary" id="spinButton" onclick="spinWheel()">Spin the compass</button><button class="btn secondary" id="anotherButton" onclick="spinAnotherCareer()" hidden>Explore another match</button><button class="btn secondary" id="bestMatchButton" onclick="showBestMatch()" hidden>Show best match</button></div><p class="spin-note" id="spinNote">Your matches combine your profile selections and five challenge choices.</p></div><div class="detail-panel" id="careerDetails" style="display:none"><div class="career-empty"><div><strong>Your career details will appear here.</strong>Spin the compass to reveal your match.</div></div></div></div><div class="actions"><button class="back-link" onclick="goTo(4)">← Back to challenge</button><button class="btn secondary" onclick="restart()">Start over ↺</button></div></section>
 </main><footer class="footer">Career Compass · A starting point for exploration, not a final decision.<p class="footer-disclaimer">This is an exploratory match, not an aptitude test or a prediction of success. A career can be right for you even if it is not highly ranked. Course names, eligibility and entrance requirements can change; confirm details with official institutions and a qualified school counsellor before making decisions.</p></footer><div class="made-by">Made by : Deena</div></div>
 <script>
+const SCORE_WEIGHTS={interest:15,strength:20,subject:15,workstyle:15,scenario:35};
+const SCENARIO_SECONDARY={
+ engineering:["technology","innovation","research"],technology:["engineering","research","innovation","design"],
+ healthcare:["psychology","research","teaching","government"],business:["government","innovation","technology"],
+ design:["innovation","technology","teaching","psychology"],teaching:["psychology","government","healthcare","design"],
+ research:["technology","engineering","healthcare","psychology","innovation"],government:["business","teaching","psychology","healthcare"],
+ psychology:["healthcare","teaching","research","government"],innovation:["engineering","technology","design","research","business"]
+};
+function scenarioRelevance(primary,id){return primary===id?1:(SCENARIO_SECONDARY[primary]||[]).includes(id)?.35:0}
+
 const options={
 interest:["Building and improving systems","Exploring technology, AI and data","Helping people improve their health","Understanding business and markets","Creating visual or digital experiences","Teaching and explaining ideas","Discovering how things work","Improving society and public services","Understanding people and behaviour","Inventing new solutions"],
 strength:["Logical and analytical thinking","Creativity and imagination","Communication and explanation","Leadership and teamwork","Empathy and understanding people","Numerical and data skills","Attention to detail","Practical building and problem-solving","Research and curiosity","Planning and decision-making","Adaptability and learning quickly","Observation and critical thinking"],
