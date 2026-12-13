@@ -1,3 +1,12 @@
+const SCORE_WEIGHTS={interest:15,strength:20,subject:15,workstyle:15,scenario:35};
+const SCENARIO_SECONDARY={
+ engineering:["technology","innovation","research"],technology:["engineering","research","innovation","design"],
+ healthcare:["psychology","research","teaching","government"],business:["government","innovation","technology"],
+ design:["innovation","technology","teaching","psychology"],teaching:["psychology","government","healthcare","design"],
+ research:["technology","engineering","healthcare","psychology","innovation"],government:["business","teaching","psychology","healthcare"],
+ psychology:["healthcare","teaching","research","government"],innovation:["engineering","technology","design","research","business"]
+};
+function scenarioRelevance(primary,id){return primary===id?1:(SCENARIO_SECONDARY[primary]||[]).includes(id)?.35:0}
 <!doctype html>
 <html lang="en">
 <head>
@@ -813,16 +822,9 @@ function preloadCareerPortrait(id){
  return portrait;
 }
 careers.forEach(c=>preloadCareerPortrait(c.id));
-const careerAffinity={
-interest:{
-"Building and improving systems":["engineering","technology","business","design","innovation"],"Exploring technology, AI and data":["technology","engineering","research","innovation"],"Helping people improve their health":["healthcare","psychology","teaching","government"],"Understanding business and markets":["business","government","research","innovation"],"Creating visual or digital experiences":["design","technology","business","innovation"],"Teaching and explaining ideas":["teaching","psychology","government","design"],"Discovering how things work":["research","engineering","healthcare","technology","innovation"],"Improving society and public services":["government","teaching","healthcare","psychology","business"],"Understanding people and behaviour":["psychology","teaching","design","government","research"],"Inventing new solutions":["innovation","engineering","technology","design","business"]},
-strength:{
-"Logical and analytical thinking":["engineering","technology","research","business","government"],"Creativity and imagination":["design","innovation","business","teaching"],"Communication and explanation":["teaching","government","business","psychology","design"],"Leadership and teamwork":["business","government","teaching","innovation","engineering"],"Empathy and understanding people":["healthcare","psychology","teaching","design","government"],"Numerical and data skills":["technology","engineering","research","business","government"],"Attention to detail":["healthcare","engineering","technology","research","business"],"Practical building and problem-solving":["engineering","technology","design","innovation","healthcare"],"Research and curiosity":["research","healthcare","technology","psychology","innovation"],"Planning and decision-making":["government","business","engineering","teaching","innovation"],"Adaptability and learning quickly":["innovation","technology","design","business","research"],"Observation and critical thinking":["psychology","research","government","healthcare","design"]},
-subject:{
-"Mathematics":["engineering","technology","research","business","innovation"],"Physics":["engineering","research","technology","innovation"],"Chemistry":["healthcare","engineering","research","innovation"],"Biology":["healthcare","research","psychology","innovation"],"Computer Science":["technology","engineering","design","research","innovation"],"Artificial Intelligence":["technology","research","innovation","engineering"],"Statistics":["technology","research","business","psychology","government"],"English":["teaching","government","design","psychology","business"],"Economics":["business","government","research","innovation"],"Business Studies":["business","government","innovation"],"Accountancy":["business","government"],"Psychology":["psychology","teaching","healthcare","research","design"],"Political Science":["government","research","teaching"],"Sociology":["psychology","government","research","teaching"],"Fine Arts":["design","teaching","innovation"],"Geography":["government","research","engineering","innovation"]},
-workstyle:{
-"Building and testing practical solutions":["engineering","technology","design","innovation","healthcare"],"Programming or working with digital tools":["technology","engineering","research","innovation","design"],"Researching before deciding":["research","healthcare","psychology","government","engineering"],"Analysing data and evidence":["technology","research","business","government","healthcare"],"Creating and designing":["design","innovation","business","teaching"],"Teaching or guiding others":["teaching","psychology","healthcare","government"],"Working directly with people":["healthcare","psychology","teaching","business","government"],"Collaborating in a team":["engineering","business","healthcare","design","innovation","teaching"],"Leading projects and taking responsibility":["business","government","engineering","innovation","teaching"],"Working independently with focus":["research","technology","design","psychology"],"Serving communities and solving public problems":["government","healthcare","teaching","psychology"],"Experimenting and learning through discovery":["research","innovation","healthcare","engineering","technology"]}
-};
+const careerAffinity=Object.fromEntries(["interest","strength","subject","workstyle"].map(key=>[
+ key,Object.fromEntries(options[key].map(option=>[option,careers.filter(c=>c[key].includes(option)).map(c=>c.id)]))
+]));
 let student={name:"",grade:"",interest:[],strength:[],subject:[],workstyle:[]},ranked=[],currentCareer=0,spinning=false,rotation=0,shownCareerIndices=[];
 let pageTransitionBusy=false;let currentScreen=1;async function updateJourneyProgress(screen){const values={1:0,2:20,3:40,4:60,5:100,6:82};const value=values[screen]??0;const bar=document.querySelector(".journey-progress");const fill=document.getElementById("journeyProgressFill");if(fill)fill.style.width=value+"%";if(bar)bar.setAttribute("aria-valuenow",String(value))}
 async function goTo(n){if(pageTransitionBusy||n===currentScreen)return;const outgoing=document.getElementById("screen"+currentScreen),incoming=document.getElementById("screen"+n);if(!outgoing||!incoming)return;pageTransitionBusy=true;const forward=n>currentScreen;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;let exitAnimation=null,enterAnimation=null;try{if(!reduced&&outgoing.animate){exitAnimation=outgoing.animate([{opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"blur(0px)"},{opacity:0,transform:`translate3d(${forward?-24:24}px, -6px, 0) scale(.985)`,filter:"blur(4px)"}],{duration:260,easing:"cubic-bezier(.65,0,.35,1)",fill:"both"});await exitAnimation.finished;}outgoing.classList.remove("active");incoming.classList.add("active");incoming.style.animation="none";void incoming.offsetWidth;incoming.style.animation="";if(!reduced&&incoming.animate){enterAnimation=incoming.animate([{opacity:0,transform:`translate3d(${forward?28:-28}px, 18px, 0) scale(.985)`,filter:"blur(4px)"},{opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"blur(0px)"}],{duration:520,easing:"cubic-bezier(.22,.7,.2,1)",fill:"both"});await enterAnimation.finished;}currentScreen=n;const labels=["","Welcome · 01 / 05","Your details · 02 / 05","Your profile · 03 / 05","Brain spark · 04 / 05","Career compass · 05 / 05","Analysing · 05 / 05"];document.getElementById("stepLabel").textContent=labels[n]||"";updateJourneyProgress(n);window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});}catch(e){outgoing.classList.remove("active");incoming.classList.add("active");currentScreen=n;}finally{if(exitAnimation)exitAnimation.cancel();if(enterAnimation)enterAnimation.cancel();incoming.style.opacity="";incoming.style.transform="";incoming.style.filter="";pageTransitionBusy=false;}}
@@ -832,17 +834,27 @@ function saveDetails(){const name=document.getElementById("studentName").value.t
 function collect(key){return [...document.querySelectorAll('input[name="'+key+'"]:checked')].map(x=>x.value)}
 function showResults(){student.interest=collect("interest");student.strength=collect("strength");student.subject=collect("subject");student.workstyle=collect("workstyle");const error=document.getElementById("questionError");if(!student.interest.length||!student.strength.length||!student.subject.length||!student.workstyle.length){error.textContent="Please select at least one option in each of the four sections.";return}error.textContent="";ranked=scoreProfile();shownCareerIndices=[];document.getElementById("greetingName").textContent=student.name;buildWheel();renderChallenge();goTo(4)}
 function scoreProfile(){
- const dimensions=["interest","strength","subject","workstyle"];
  return careers.map(c=>{
-  let checklist=0;
-  dimensions.forEach(key=>{const selected=student[key]||[];if(selected.length){const matched=selected.filter(v=>(careerAffinity[key][v]||[]).includes(c.id)).length;checklist+=10*matched/selected.length;}});
-  let questionScore=0;(window.challengeSelections||[]).forEach(x=>{if(x.o.careers.includes(c.id))questionScore+=12;});
-  const score=checklist+questionScore;
-  return {...c,checklistScore:checklist,questionScore,score,matchPercent:Math.round(score)};
- });
+  const dimensionScores={};
+  ["interest","strength","subject","workstyle"].forEach(key=>{
+   const selected=student[key]||[];
+   const matched=selected.filter(v=>(careerAffinity[key][v]||[]).includes(c.id)).length;
+   dimensionScores[key]=selected.length?SCORE_WEIGHTS[key]*matched/selected.length:0;
+  });
+  const answers=window.challengeSelections||[];
+  const scenarioScore=answers.reduce((sum,a)=>sum+scenarioRelevance(a.o.primaryCareer||a.o.careers?.[0],c.id)*(SCORE_WEIGHTS.scenario/5),0);
+  const checklistScore=Object.values(dimensionScores).reduce((a,b)=>a+b,0);
+  const score=checklistScore+scenarioScore;
+  return {...c,dimensionScores,checklistScore,questionScore:scenarioScore,score,matchPercent:Math.round(Math.max(0,Math.min(100,score)))};
+ }).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
 }
 function assignUniqueMatchPercentages(list){list.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));list.forEach(c=>c.matchPercent=Math.max(0,Math.min(100,Math.round(c.score))));}
-function preliminaryRanking(){return careers.map(c=>{let score=0;["interest","strength","subject","workstyle"].forEach(key=>{const selected=student[key]||[];if(selected.length)score+=10*selected.filter(v=>(careerAffinity[key][v]||[]).includes(c.id)).length/selected.length;});return {...c,score};}).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));}
+function preliminaryRanking(){
+ return careers.map(c=>({...c,score:["interest","strength","subject","workstyle"].reduce((sum,key)=>{
+  const selected=student[key]||[],matched=selected.filter(v=>(careerAffinity[key][v]||[]).includes(c.id)).length;
+  return sum+(selected.length?SCORE_WEIGHTS[key]*matched/selected.length:0);
+ },0)})).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+}
 const careerAnswerText={
 engineering:{interest:"Design a solution to a practical problem.",strength:"Plan and build a system that works.",subject:"Find a better way to build or power things.",workstyle:"Turn an idea into something people can use.",integrated:"Create a safer, smarter transport system."},
 technology:{interest:"Develop a useful app or AI tool.",strength:"Use logic to solve a digital problem.",subject:"Explore how data can reveal patterns.",workstyle:"Build and improve digital products.",integrated:"Create an AI tool that helps students learn."},
@@ -856,15 +868,8 @@ psychology:{interest:"Understand why people think and act differently.",strength
 innovation:{interest:"Combine ideas from different fields to solve a new problem.",strength:"Experiment with an unusual approach.",subject:"Explore how emerging ideas could change the future.",workstyle:"Prototype, test and improve something new.",integrated:"Invent a solution for a problem people may face in the future."}
 };
 function makeDynamicQuestion(kind,dimension,base,index){
- const prompts={
- interest:"You can spend a day solving one challenge. Which would you choose?",
- strength:"A project gets difficult. What would you contribute to move it forward?",
- subject:"Which question would you most want to investigate?",
- workstyle:"At the end of a project, what result would feel most rewarding?",
- integrated:"You can lead one project from idea to launch. Which would you choose?"
- };
- const choices=base.slice(index%base.length).concat(base.slice(0,index%base.length)).slice(0,4);
- return {kind:kind==="integrated"?"Real-world choice":kind==="workstyle"?"What matters to you?":kind==="subject"?"Curiosity":"Your approach",q:prompts[kind],a:choices.map(c=>({label:careerAnswerText[c.id]?.[kind]||careerAnswerText[c.id]?.integrated||c.name,careers:[c.id]}))};
+ const prompts={interest:"You can spend a day solving one challenge. Which would you choose?",strength:"A project gets difficult. What would you contribute to move it forward?",subject:"Which question would you most want to investigate?",workstyle:"At the end of a project, what result would feel most rewarding?",integrated:"You can lead one project from idea to launch. Which would you choose?"};
+ return {kind:kind==="integrated"?"Real-world choice":kind==="workstyle"?"What matters to you?":kind==="subject"?"Curiosity":"Your approach",q:prompts[kind],a:careers.map(c=>({label:careerAnswerText[c.id]?.[kind]||careerAnswerText[c.id]?.integrated||c.name,primaryCareer:c.id,careers:[c.id,...(SCENARIO_SECONDARY[c.id]||[])]}))};
 }
 function renderChallenge(){
  const base=preliminaryRanking();
@@ -914,8 +919,8 @@ function lowMatchExplanation(c){
  const matchedCount=selectedDimensions.reduce((sum,key)=>sum+student[key].filter(value=>(careerAffinity[key][value]||[]).includes(c.id)).length,0);
  const questionCount=(window.challengeSelections||[]).filter(answer=>answer.o.careers.includes(c.id)).length;
  const reasons=[];
- reasons.push("Your checklist contributed "+Math.round(c.checklistScore||0)+" out of 40 points"+(selectedCount?" ("+matchedCount+" of "+selectedCount+" selected items connected with this career).":"."));
- reasons.push("Your scenario answers contributed "+Math.round(c.questionScore||0)+" out of 60 points ("+questionCount+" of 5 choices supported this career).");
+ reasons.push("Your checklist contributed "+Math.round(c.checklistScore||0)+" out of 65 points"+(selectedCount?" ("+matchedCount+" of "+selectedCount+" selected items connected with this career).":"."));
+ reasons.push("Your scenario answers contributed "+Math.round(c.questionScore||0)+" out of 35 points ("+questionCount+" of 5 choices supported this career).");
  reasons.push("Your answers may point towards several different career groups, so no single group received a strong enough overlap to reach 60%.");
  return reasons.join(" ")+" A score below 60% is not a measure of your ability or future success; it only shows how closely your current answers align with this career profile.";
 }
