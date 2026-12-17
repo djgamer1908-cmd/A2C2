@@ -51,6 +51,52 @@ Deno.serve(async (req: Request) => {
     const globalRoomId = "a2c2a2c2-0000-4000-8000-000000000001";
     const globalTopic = "a2c2-projection:public-global";
 
+    if (action === "read_alignment") {
+      const { data: session, error } = await admin.from("projection_sessions")
+        .select("calibration")
+        .eq("id", globalRoomId)
+        .maybeSingle();
+      if (error) throw error;
+      return json({ calibration: session?.calibration ?? null });
+    }
+
+    if (action === "save_alignment") {
+      const masterKey = body?.masterKey;
+      if (typeof masterKey !== "string" || masterKey.length < 1 || masterKey.length > 512) {
+        return json({ error: "Invalid master save code" }, 401);
+      }
+      const { data: session, error: readError } = await admin.from("projection_sessions")
+        .select("presenter_token_hash")
+        .eq("id", globalRoomId)
+        .maybeSingle();
+      if (readError) throw readError;
+      if (!session?.presenter_token_hash) {
+        return json({ error: "Master alignment is not configured" }, 503);
+      }
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(masterKey));
+      const suppliedHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+      if (suppliedHash !== session.presenter_token_hash) {
+        return json({ error: "Incorrect master save code" }, 401);
+      }
+      const calibration = body?.calibration;
+      const points = calibration?.points;
+      const validPoints = Array.isArray(points) && (
+        points.length === 0 ||
+        (points.length === 4 && points.every((point: any) =>
+          point && Number.isFinite(point.x) && Number.isFinite(point.y) &&
+          point.x >= -0.25 && point.x <= 1.25 && point.y >= -0.25 && point.y <= 1.25
+        ))
+      );
+      if (!calibration || typeof calibration !== "object" || !validPoints) {
+        return json({ error: "Invalid alignment calibration" }, 400);
+      }
+      const { error: saveError } = await admin.from("projection_sessions")
+        .update({ calibration, updated_at: new Date().toISOString() })
+        .eq("id", globalRoomId);
+      if (saveError) throw saveError;
+      return json({ ok: true });
+    }
+
     if (action === "read_global") {
       const { data: session, error } = await admin.from("projection_sessions")
         .select("career_id,match_percent,expires_at")
