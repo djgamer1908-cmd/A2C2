@@ -1669,8 +1669,49 @@ const careerAffinity=Object.fromEntries(["interest","strength","subject","workst
  key,Object.fromEntries(options[key].map(option=>[option,CAREER_OPTION_MAP[key][option]||[]]))
 ]));
 let student={name:"",grade:"",interest:[],strength:[],subject:[],workstyle:[]},ranked=[],currentCareer=0,spinning=false,rotation=0,shownCareerIndices=[];
+let spinTimer=null,spinRunToken=0,analysisRunToken=0;
 let pageTransitionBusy=false;let currentScreen=1;function updateJourneyProgress(screen){const values={1:0,2:20,3:40,4:60,5:100,6:82};const value=values[screen]??0;const bar=document.querySelector(".journey-progress");const fill=document.getElementById("journeyProgressFill");if(fill)fill.style.width=value+"%";if(bar)bar.setAttribute("aria-valuenow",String(value))}
-async function goTo(n){if(pageTransitionBusy||n===currentScreen)return;const outgoing=document.getElementById("screen"+currentScreen),incoming=document.getElementById("screen"+n);if(!outgoing||!incoming)return;pageTransitionBusy=true;const forward=n>currentScreen;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;let exitAnimation=null,enterAnimation=null;currentScreen=n;document.documentElement.dataset.stage=String(n);const labels=["","Welcome · 01 / 05","Your details · 02 / 05","Your profile · 03 / 05","Brain spark · 04 / 05","Career compass · 05 / 05","Analysing · 05 / 05"];document.getElementById("stepLabel").textContent=labels[n]||"";updateJourneyProgress(n);try{incoming.classList.add("active");incoming.style.animation="none";void incoming.offsetWidth;incoming.style.animation="";outgoing.classList.remove("active");if(!reduced&&outgoing.animate&&incoming.animate){exitAnimation=outgoing.animate([{opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"blur(0px)"},{opacity:0,transform:`translate3d(${forward?-18:18}px, -4px, 0) scale(.99)`,filter:"blur(2px)"}],{duration:340,easing:"cubic-bezier(.22,.8,.2,1)",fill:"both"});enterAnimation=incoming.animate([{opacity:0,transform:`translate3d(${forward?22:-22}px, 10px, 0) scale(.99)`,filter:"blur(2px)"},{opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"blur(0px)"}],{duration:400,easing:"cubic-bezier(.22,.8,.2,1)",fill:"both"});await Promise.all([exitAnimation.finished,enterAnimation.finished]);}window.scrollTo({top:0,behavior:"auto"});}catch(e){outgoing.classList.remove("active");incoming.classList.add("active");currentScreen=n;}finally{if(exitAnimation)exitAnimation.cancel();if(enterAnimation)enterAnimation.cancel();incoming.style.opacity="";incoming.style.transform="";incoming.style.filter="";pageTransitionBusy=false;}}async function beginAnalysis(){await goTo(6);const minimumLoadingTime=new Promise(resolve=>setTimeout(resolve,3200));await Promise.all([preloadAllCareerPortraits(),minimumLoadingTime]);await goTo(5)}
+async function goTo(n){
+ if(!Number.isInteger(n)||n<1||n>6||pageTransitionBusy||n===currentScreen)return false;
+ const outgoing=document.getElementById("screen"+currentScreen),incoming=document.getElementById("screen"+n);
+ if(!outgoing||!incoming){console.error("A2C2 navigation: screen not found",n);return false;}
+ pageTransitionBusy=true;
+ const forward=n>currentScreen,reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches??false;
+ let exitAnimation=null,enterAnimation=null;
+ const labels=["","Welcome · 01 / 05","Your details · 02 / 05","Your profile · 03 / 05","Brain spark · 04 / 05","Career compass · 05 / 05","Analysing · 05 / 05"];
+ try{
+  incoming.classList.add("active");
+  incoming.style.animation="none";void incoming.offsetWidth;incoming.style.animation="";
+  outgoing.classList.remove("active");
+  if(!reduced&&typeof outgoing.animate==="function"&&typeof incoming.animate==="function"){
+   exitAnimation=outgoing.animate([{opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"blur(0px)"},{opacity:0,transform:`translate3d(${forward?-18:18}px,-4px,0) scale(.99)`,filter:"blur(2px)"}],{duration:340,easing:"cubic-bezier(.22,.8,.2,1)",fill:"both"});
+   enterAnimation=incoming.animate([{opacity:0,transform:`translate3d(${forward?22:-22}px,10px,0) scale(.99)`,filter:"blur(2px)"},{opacity:1,transform:"translate3d(0,0,0) scale(1)",filter:"blur(0px)"}],{duration:400,easing:"cubic-bezier(.22,.8,.2,1)",fill:"both"});
+   await Promise.allSettled([exitAnimation.finished,enterAnimation.finished]);
+  }
+  currentScreen=n;document.documentElement.dataset.stage=String(n);
+  const stepLabel=document.getElementById("stepLabel");if(stepLabel)stepLabel.textContent=labels[n]||"";
+  updateJourneyProgress(n);window.scrollTo({top:0,behavior:"auto"});
+  return true;
+ }catch(error){
+  console.error("A2C2 navigation transition recovered:",error);
+  outgoing.classList.remove("active");incoming.classList.add("active");
+  currentScreen=n;document.documentElement.dataset.stage=String(n);
+  const stepLabel=document.getElementById("stepLabel");if(stepLabel)stepLabel.textContent=labels[n]||"";
+  updateJourneyProgress(n);return true;
+ }finally{
+  if(exitAnimation)exitAnimation.cancel();if(enterAnimation)enterAnimation.cancel();
+  incoming.style.opacity="";incoming.style.transform="";incoming.style.filter="";
+  pageTransitionBusy=false;
+ }
+}
+async function beginAnalysis(){
+ const run=++analysisRunToken;
+ const moved=await goTo(6);if(!moved)return;
+ const minimumLoadingTime=new Promise(resolve=>setTimeout(resolve,3200));
+ await Promise.all([preloadAllCareerPortraits(),minimumLoadingTime]);
+ if(run!==analysisRunToken)return;
+ await goTo(5);
+}
 const SELECTION_LIMITS={interest:4,strength:4,subject:2,workstyle:2};
 function updateChecklistProgress(key){
  const host=document.getElementById(key+"List");if(!host)return;
@@ -1691,6 +1732,7 @@ function makeChecks(){
 function saveDetails(){const name=document.getElementById("studentName").value.trim(),grade=document.querySelector('input[name="studentClass"]:checked');const error=document.getElementById("detailsError");if(!name){error.textContent="Please enter your name to continue.";return}if(!grade){error.textContent="Please choose your current class.";return}student.name=name;student.grade=grade.value;error.textContent="";goTo(3)}
 function collect(key){return [...document.querySelectorAll('input[name="'+key+'"]:checked')].map(x=>x.value)}
 function showResults(){
+ if(pageTransitionBusy||spinning)return;
  student.interest=collect("interest");student.strength=collect("strength");student.subject=collect("subject");student.workstyle=collect("workstyle");
  const error=document.getElementById("questionError");
  const missing=["interest","strength","subject","workstyle"].filter(key=>!student[key].length);
@@ -1798,7 +1840,21 @@ function checkChallenge(){
  ranked=scoreProfile();assignUniqueMatchPercentages(ranked);
  document.getElementById("challengeError").textContent="";document.getElementById("challengeContinueRow").hidden=false;buildWheel();
 }
-function buildWheel(){const wheel=document.getElementById("careerWheel"),labels=document.getElementById("wheelLabels"),layout=document.querySelector(".results-layout"),details=document.getElementById("careerDetails");layout.classList.remove("revealed");details.style.display="none";document.getElementById("anotherButton").hidden=true;document.getElementById("spinButton").hidden=false;wheel.style.transition="none";wheel.style.transform="rotate(0deg)";const needle=document.querySelector(".compass-needle");needle.style.transition="none";needle.style.transform="translate(-50%,-50%) rotate(0deg)";void needle.offsetWidth;needle.style.transition="transform 5s cubic-bezier(.12,.72,.18,1)";rotation=0;const colors=["#c7ced2","#aeb9bf","#d8dddf","#b9c3c7","#d0d6d8","#a6b3b9","#dce0e1","#b4c0c4","#cbd2d4","#aebbc0"];const slice=360/careers.length;wheel.style.background="conic-gradient("+careers.map((c,i)=>colors[i%colors.length]+" "+(i*slice)+"deg "+((i+1)*slice)+"deg").join(",")+")";labels.innerHTML=careers.map((c,i)=>{const angle=(i*slice+slice/2-90)*Math.PI/180,r=36;const x=50+Math.cos(angle)*r,y=50+Math.sin(angle)*r;return '<div class="wheel-label" style="left:'+x+'%;top:'+y+'%">'+c.short+'</div>'}).join("")}
+function buildWheel(){
+ cancelPendingSpin();
+ const wheel=document.getElementById("careerWheel"),labels=document.getElementById("wheelLabels"),layout=document.querySelector(".results-layout"),details=document.getElementById("careerDetails"),needle=document.querySelector(".compass-needle"),firstBtn=document.getElementById("spinButton"),anotherBtn=document.getElementById("anotherButton"),bestBtn=document.getElementById("bestMatchButton");
+ if(!wheel||!labels||!layout||!details||!needle||!firstBtn||!anotherBtn||!bestBtn){console.error("A2C2 compass: required wheel elements are missing.");return;}
+ layout.classList.remove("revealed");details.style.display="none";anotherBtn.hidden=true;bestBtn.hidden=true;firstBtn.hidden=false;
+ firstBtn.disabled=false;anotherBtn.disabled=false;bestBtn.disabled=false;
+ wheel.style.transition="none";wheel.style.transform="rotate(0deg)";
+ needle.style.transition="none";needle.style.transform="translate(-50%,-50%) rotate(0deg)";
+ void needle.offsetWidth;needle.style.transition="transform 5s cubic-bezier(.12,.72,.18,1)";
+ rotation=0;
+ const colors=["#c7ced2","#aeb9bf","#d8dddf","#b9c3c7","#d0d6d8","#a6b3b9","#dce0e1","#b4c0c4","#cbd2d4","#aebbc0"],slice=360/careers.length;
+ wheel.style.background="conic-gradient("+careers.map((c,i)=>colors[i%colors.length]+" "+(i*slice)+"deg "+((i+1)*slice)+"deg").join(",")+")";
+ labels.innerHTML=careers.map((c,i)=>{const angle=(i*slice+slice/2-90)*Math.PI/180,r=36,x=50+Math.cos(angle)*r,y=50+Math.sin(angle)*r;return '<div class="wheel-label" style="left:'+x+'%;top:'+y+'%">'+c.short+'</div>';}).join("");
+}
+
 function showCareer(index){if(!ranked.length)return;currentCareer=(index+ranked.length)%ranked.length;const c=ranked[currentCareer],match=c.matchPercent||0,tiedCareers=ranked.filter(item=>Math.abs(item.score-c.score)<1e-9),tieNote=tiedCareers.length>1?'<div class="joint-match-note" role="status"><strong>Joint match</strong><span>Your answers connect equally with '+tiedCareers.filter(item=>item.id!==c.id).map(item=>item.name).join(', ')+'. Explore each path before deciding.</span></div>':'';const layout=document.querySelector(".results-layout"),details=document.getElementById("careerDetails"),wheel=document.getElementById("careerWheel");layout.classList.add("revealed");details.style.display="flex";const slice=360/careers.length,selectedSlot=careers.findIndex(item=>item.id===c.id),colors=["#c7ced2","#aeb9bf","#d8dddf","#b9c3c7","#d0d6d8","#a6b3b9","#dce0e1","#b4c0c4","#cbd2d4","#aebbc0"];wheel.style.background="conic-gradient("+careers.map((item,i)=>{const color=i===selectedSlot?"#36a875":colors[i%colors.length];return color+" "+(i*slice)+"deg "+((i+1)*slice)+"deg"}).join(",")+")";details.innerHTML='<div class="career-details-scroll"><div class="career-heading"><div class="career-title-row"><div class="career-title-copy"><div class="panel-kicker">Career path '+String(currentCareer+1).padStart(2,"0")+'</div><h2>'+c.name+'</h2><div class="match-meter" role="img" aria-label="Career compatibility: '+match+' percent"><div class="match-meter-top"><span class="match-meter-label">RELATIVE COMPATIBILITY</span><strong class="match-meter-value">'+match+'%</strong></div><div class="match-track"><div class="match-track-fill" style="width:'+match+'%"></div></div><div class="match-meter-note">100% represents your strongest match among the 10 career paths, not a probability of success.</div></div>'+tieNote+'</div><div class="career-image-placeholder"><img src="assets/professions/'+c.id+'.webp" alt="'+c.name+' professional portrait" loading="eager" decoding="sync" fetchpriority="high"></div></div></div><p class="career-desc">'+c.desc+'</p><div class="detail-section"><h4>Future scope</h4><p>'+c.scope+'</p></div><div class="detail-section"><h4>Indian education pathway</h4><div class="pathway">'+pathway(c)+'</div></div><div class="detail-section"><h4>Why it appeared for you</h4><p>'+explain(c)+'</p></div>'+(match<60?'<div class="detail-section low-match-explanation"><h4>Why is my match score below 60%?</h4><p>'+lowMatchExplanation(c)+'</p></div>':'')+'</div>';window.dispatchEvent(new CustomEvent("a2c2:career-selected",{detail:{id:c.id,matchPercent:match,name:c.name}}));}
 function pathway(c){
  const grade=student.grade;
@@ -1837,8 +1893,53 @@ function lowMatchExplanation(c){
  reasons.push("Your answers may point towards several different career groups, so no single group received a strong enough overlap to reach 60%.");
  return reasons.join(" ")+" A score below 60% is not a measure of your ability or future success; it only shows how closely your current answers align with this career profile.";
 }
-function spinToCareer(index,firstSpin=false){if(spinning||index<0||index>=ranked.length)return;spinning=true;const firstBtn=document.getElementById("spinButton"),anotherBtn=document.getElementById("anotherButton"),bestBtn=document.getElementById("bestMatchButton");firstBtn.disabled=true;anotherBtn.disabled=true;bestBtn.disabled=true;const selectedCareer=ranked[index],wheelSlot=careers.findIndex(c=>c.id===selectedCareer.id),slice=360/careers.length,targetAngle=wheelSlot*slice+slice/2,currentAngle=((rotation%360)+360)%360,delta=360*3+((targetAngle-currentAngle+360)%360);rotation+=delta;const needle=document.querySelector(".compass-needle");needle.style.transform="translate(-50%,-50%) rotate("+rotation+"deg)";document.getElementById("spinNote").textContent=firstSpin?"The compass is finding your strongest answer-based match…":"The compass is exploring another profession connected to your answers…";setTimeout(()=>{showCareer(index);if(!shownCareerIndices.includes(index))shownCareerIndices.push(index);firstBtn.hidden=true;anotherBtn.hidden=false;const remaining=ranked.map((c,i)=>i).filter(i=>ranked[i].score>0&&!shownCareerIndices.includes(i));anotherBtn.disabled=remaining.length===0;anotherBtn.textContent=remaining.length?"Explore another match":"No more matching careers";if(!firstSpin){bestBtn.hidden=false;bestBtn.classList.remove("slide-up");void bestBtn.offsetWidth;bestBtn.classList.add("slide-up")}bestBtn.disabled=false;spinning=false;firstBtn.disabled=false;anotherBtn.disabled=remaining.length===0},5150)}function spinWheel(){if(shownCareerIndices.length||!ranked.length)return;const bestScore=Math.max(...ranked.map(c=>c.score));const bestMatches=ranked.map((c,i)=>({career:c,i})).filter(x=>x.career.score===bestScore);const chosen=bestMatches[Math.floor(Math.random()*bestMatches.length)];spinToCareer(chosen.i,true)}function spinAnotherCareer(){if(spinning)return;const remaining=ranked.map((c,i)=>i).filter(i=>ranked[i].score>0&&!shownCareerIndices.includes(i)).sort((a,b)=>ranked[b].score-ranked[a].score);if(!remaining.length)return;const highest=ranked[remaining[0]].score;const tied=remaining.filter(i=>ranked[i].score===highest);const chosen=tied[Math.floor(Math.random()*tied.length)];spinToCareer(chosen,false)}function showBestMatch(){if(spinning||!ranked.length)return;const bestScore=Math.max(...ranked.map(c=>c.score));const bestMatches=ranked.map((c,i)=>({career:c,i})).filter(x=>x.career.score===bestScore);const chosen=bestMatches[Math.floor(Math.random()*bestMatches.length)];spinToCareer(chosen.i,false)}
-function restart(){window.dispatchEvent(new CustomEvent("a2c2:projection-clear"));if(location.hash)history.replaceState(null,"",location.pathname+location.search);student={name:"",grade:"",interest:[],strength:[],subject:[],workstyle:[]};document.getElementById("studentName").value="";document.querySelectorAll('input[name="studentClass"]').forEach(x=>x.checked=false);document.querySelectorAll('input[type="checkbox"]').forEach(x=>{x.checked=false;x.disabled=false});Object.keys(SELECTION_LIMITS).forEach(updateChecklistProgress);document.getElementById("questionError").textContent="";goTo(1)}
+function cancelPendingSpin(){
+ spinRunToken++;
+ if(spinTimer!==null){clearTimeout(spinTimer);spinTimer=null;}
+ spinning=false;
+ ["spinButton","anotherButton","bestMatchButton"].forEach(id=>{const button=document.getElementById(id);if(button)button.disabled=false;});
+}
+function spinToCareer(index,firstSpin=false){
+ if(spinning||!Number.isInteger(index)||index<0||index>=ranked.length)return;
+ const firstBtn=document.getElementById("spinButton"),anotherBtn=document.getElementById("anotherButton"),bestBtn=document.getElementById("bestMatchButton"),needle=document.querySelector(".compass-needle"),spinNote=document.getElementById("spinNote"),layout=document.querySelector(".results-layout"),details=document.getElementById("careerDetails"),wheel=document.getElementById("careerWheel");
+ if(!firstBtn||!anotherBtn||!bestBtn||!needle||!spinNote||!layout||!details||!wheel){console.error("A2C2 spin: required compass elements are missing.");if(spinNote)spinNote.textContent="The compass could not start. Please refresh and try again.";return;}
+ const selectedCareer=ranked[index];
+ if(!selectedCareer||typeof selectedCareer.id!=="string"||!Number.isFinite(Number(selectedCareer.score))||!careers.some(c=>c.id===selectedCareer.id)){spinNote.textContent="The selected career result is unavailable. Please recalculate your matches.";console.error("A2C2 spin: invalid ranked career at index",index,selectedCareer);return;}
+ const wheelSlot=careers.findIndex(c=>c.id===selectedCareer.id),slice=360/careers.length;
+ if(!Number.isFinite(slice)||slice<=0||wheelSlot<0){spinNote.textContent="The compass categories could not be loaded. Please refresh and try again.";return;}
+ const run=++spinRunToken,reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches??false,spinDuration=reducedMotion?80:5150;
+ spinning=true;firstBtn.disabled=true;anotherBtn.disabled=true;bestBtn.disabled=true;
+ try{
+  const targetAngle=wheelSlot*slice+slice/2,currentAngle=((rotation%360)+360)%360,delta=360*3+((targetAngle-currentAngle+360)%360);
+  rotation+=delta;needle.style.transition=reducedMotion?"none":"transform "+(spinDuration/1000)+"s cubic-bezier(.12,.72,.18,1)";
+  needle.style.transform="translate(-50%,-50%) rotate("+rotation+"deg)";
+  spinNote.textContent=firstSpin?"The compass is finding your strongest answer-based match…":"The compass is exploring another profession connected to your answers…";
+  spinTimer=window.setTimeout(()=>{
+   spinTimer=null;if(run!==spinRunToken)return;
+   try{
+    if(!ranked[index]||ranked[index].id!==selectedCareer.id)throw new Error("Career ranking changed before the spin completed.");
+    showCareer(index);if(!shownCareerIndices.includes(index))shownCareerIndices.push(index);
+    firstBtn.hidden=true;anotherBtn.hidden=false;
+    const remaining=ranked.map((c,i)=>i).filter(i=>Number(ranked[i].score)>0&&!shownCareerIndices.includes(i));
+    anotherBtn.disabled=remaining.length===0;anotherBtn.textContent=remaining.length?"Explore another match":"No more matching careers";
+    if(!firstSpin){bestBtn.hidden=false;bestBtn.classList.remove("slide-up");void bestBtn.offsetWidth;bestBtn.classList.add("slide-up");}
+    spinNote.textContent="Your career match is ready.";
+   }catch(error){
+    console.error("A2C2 spin result-rendering error:",error);
+    spinNote.textContent="The compass finished, but the result could not be displayed. Please try again or refresh the page.";
+    firstBtn.hidden=false;anotherBtn.hidden=true;bestBtn.hidden=true;
+   }finally{
+    if(run===spinRunToken){spinning=false;firstBtn.disabled=false;const remaining=ranked.map((c,i)=>i).filter(i=>Number(ranked[i].score)>0&&!shownCareerIndices.includes(i));anotherBtn.disabled=remaining.length===0;bestBtn.disabled=false;}
+   }
+  },spinDuration);
+ }catch(error){
+  console.error("A2C2 spin-start error:",error);
+  if(run===spinRunToken){spinning=false;firstBtn.disabled=false;anotherBtn.disabled=false;bestBtn.disabled=false;}
+  spinNote.textContent="The compass could not complete the spin. Please try again.";
+ }
+}
+function spinWheel(){if(shownCareerIndices.length||!ranked.length)return;const bestScore=Math.max(...ranked.map(c=>c.score));const bestMatches=ranked.map((c,i)=>({career:c,i})).filter(x=>x.career.score===bestScore);const chosen=bestMatches[Math.floor(Math.random()*bestMatches.length)];spinToCareer(chosen.i,true)}function spinAnotherCareer(){if(spinning)return;const remaining=ranked.map((c,i)=>i).filter(i=>ranked[i].score>0&&!shownCareerIndices.includes(i)).sort((a,b)=>ranked[b].score-ranked[a].score);if(!remaining.length)return;const highest=ranked[remaining[0]].score;const tied=remaining.filter(i=>ranked[i].score===highest);const chosen=tied[Math.floor(Math.random()*tied.length)];spinToCareer(chosen,false)}function showBestMatch(){if(spinning||!ranked.length)return;const bestScore=Math.max(...ranked.map(c=>c.score));const bestMatches=ranked.map((c,i)=>({career:c,i})).filter(x=>x.career.score===bestScore);const chosen=bestMatches[Math.floor(Math.random()*bestMatches.length)];spinToCareer(chosen.i,false)}
+function restart(){window.dispatchEvent(new CustomEvent("a2c2:projection-clear"));if(location.hash)history.replaceState(null,"",location.pathname+location.search);cancelPendingSpin();analysisRunToken++;student={name:"",grade:"",interest:[],strength:[],subject:[],workstyle:[]};document.getElementById("studentName").value="";document.querySelectorAll('input[name="studentClass"]').forEach(x=>x.checked=false);document.querySelectorAll('input[type="checkbox"]').forEach(x=>{x.checked=false;x.disabled=false});Object.keys(SELECTION_LIMITS).forEach(updateChecklistProgress);document.getElementById("questionError").textContent="";goTo(1)}
 makeChecks();
 </script>
 <script>
@@ -1947,7 +2048,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.143.0/build/three.m
         const point=positions[stage]||[0,0];targetNX=point[0];targetNY=point[1];
       }
     };
-    const stageObserver=new MutationObserver(updateStage);stageObserver.observe(document.documentElement,{attributes:true,attributeFilter:["data-stage"]});
+    const stageObserver=new MutationObserver(()=>{updateStage();const stage=Number(document.documentElement.dataset.stage||"1");if(stage===5||stage===6){if(raf){cancelAnimationFrame(raf);raf=0;}renderer.render(scene,camera);}else if(!reduce&&visible&&!raf){last=performance.now();raf=requestAnimationFrame(render);}});stageObserver.observe(document.documentElement,{attributes:true,attributeFilter:["data-stage"]});
     window.addEventListener("resize",updateStage,{passive:true});
     window.addEventListener("scroll",()=>{scrollY=window.scrollY;if(Number(document.documentElement.dataset.stage||"1")===1)updateStage();},{passive:true});
     updateStage();
@@ -1973,7 +2074,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.143.0/build/three.m
         root.position.y+=(destinationY-root.position.y)*easing;
         root.scale.setScalar(root.scale.x+(targetScale-root.scale.x)*(1-Math.exp(-dt*5.5)));
       }
-      renderer.render(scene,camera);raf=requestAnimationFrame(render);
+      renderer.render(scene,camera);if(![5,6].includes(Number(document.documentElement.dataset.stage||"1")))raf=requestAnimationFrame(render);
     }
     if(reduce){renderer.render(scene,camera)}else{raf=requestAnimationFrame(render)}
   }catch(error){console.warn("Orbital compass visual unavailable; keeping the interface usable.",error);canvas.style.display="none"}
