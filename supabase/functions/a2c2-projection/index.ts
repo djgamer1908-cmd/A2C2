@@ -117,33 +117,17 @@ Deno.serve(async (req: Request) => {
         return json({ error: "Invalid projection event" }, 400);
       }
       const now = new Date();
-      const { data: existing, error: lookupError } = await admin.from("projection_sessions")
-        .select("id").eq("id", globalRoomId).maybeSingle();
-      if (lookupError) throw lookupError;
-      if (existing) {
-        const { error: updateError } = await admin.from("projection_sessions")
-          .update({
-            career_id: isClear ? null : careerId,
-            match_percent: isClear ? null : matchPercent,
-            updated_at: now.toISOString(),
-            expires_at: new Date(now.getTime() + 3650 * 24 * 60 * 60 * 1000).toISOString(),
-          }).eq("id", globalRoomId);
-        if (updateError) throw updateError;
-      } else {
-        // The global public display does not use presenter/display tokens.
-        // These required legacy columns receive inert hashes only for schema compatibility.
-        const inertHash = await sha256("a2c2-public-global-no-token-session");
-        const { error: insertError } = await admin.from("projection_sessions").insert({
-          id: globalRoomId,
-          presenter_token_hash: inertHash,
-          display_token_hash: await sha256("a2c2-public-global-display-channel"),
+      const { data: updatedRows, error: updateError } = await admin.from("projection_sessions")
+        .update({
           career_id: isClear ? null : careerId,
           match_percent: isClear ? null : matchPercent,
           updated_at: now.toISOString(),
           expires_at: new Date(now.getTime() + 3650 * 24 * 60 * 60 * 1000).toISOString(),
-        });
-        if (insertError) throw insertError;
-      }
+        })
+        .eq("id", globalRoomId)
+        .select("id");
+      if (updateError) throw updateError;
+      if (!updatedRows?.length) return json({ error: "Shared projection room is not initialized" }, 503);
 
       const channel = admin.channel(globalTopic, { config: { private: false } });
       const subscribed = await new Promise<string>((resolve) => channel.subscribe((status) => resolve(status)));
